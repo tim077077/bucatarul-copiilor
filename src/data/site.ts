@@ -11,14 +11,25 @@ export const site = {
   facebook: 'https://www.facebook.com/bucatarulcopiilor/',
   instagram: 'https://www.instagram.com/bucatarulcopiilor/',
   years: 14,
-  locations: 56,
+  locations: 50, // client copy (Dec 2026): "peste 50 de unități"
 };
 
+// Structure from the client's brief (Dec 2026). `label` is the short header label, `name` the full one.
 export const nav = [
-  { href: '/catering-gradinite', label: 'Catering grădinițe' },
-  { href: '/evenimente', label: 'Evenimente' },
-  { href: '/meniu', label: 'Meniu' },
-  { href: '/despre', label: 'Despre' },
+  { href: '/despre', label: 'Despre noi', name: 'Despre noi' },
+  { href: '/catering-gradinite', label: 'Grădinițe și școli', name: 'Catering grădiniță, școală și after school' },
+  { href: '/meniul-zilei', label: 'Meniul zilei', name: 'Meniul zilei' },
+  { href: '/evenimente-private', label: 'Evenimente private', name: 'Evenimente private sau corporate' },
+  { href: '/evenimente-sportive', label: 'Evenimente sportive', name: 'Evenimente sportive' },
 ];
+
+// Offer request kinds: one form, four variants (see OfferForm.astro and /contact?tip=...)
+export const offerKinds = [
+  { id: 'copii', label: 'Catering grădiniță, școală și after school', short: 'Grădiniță / școală' },
+  { id: 'birou', label: 'Meniul zilei (prânz la birou)', short: 'Meniul zilei' },
+  { id: 'privat', label: 'Eveniment privat sau corporate', short: 'Eveniment privat' },
+  { id: 'sport', label: 'Eveniment sportiv', short: 'Eveniment sportiv' },
+] as const;
+export type OfferKind = (typeof offerKinds)[number]['id'];
 
 export const isDraft = import.meta.env.PUBLIC_DRAFT === 'true';

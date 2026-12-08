@@ -1,0 +1,11 @@
+---
+// A claim the client wrote but has not backed up yet (nutritionist, allergen lists, vegetarian option...).
+// Shown with a marker on the preview (PUBLIC_DRAFT=true); left out of the live site until confirmed.
+import { isDraft } from '../data/site';
+interface Props { note?: string; as?: 'span' | 'div' }
+const { note = 'de confirmat cu Marius', as: Tag = 'span' } = Astro.props;
+---
+{isDraft && <Tag class="unconf"><slot /> <mark class="unconf__tag">{note}</mark></Tag>}
+<style>
+  .unconf__tag { font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; background: var(--galbenus-100); color: var(--patrunjel-900); padding: 2px 8px; border-radius: var(--r-pill); white-space: nowrap; vertical-align: middle; }
+</style>

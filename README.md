@@ -25,6 +25,17 @@ npm run build && npm run preview
 | `src/assets/logo/*.svg` | Official logo traced to vector: horizontal, mark and stacked versions |
 | `tools/` | Logo trace, favicon/OG generator, screenshot, overflow, axe and functional scripts |
 
+## Restructure (Dec 2026, client brief)
+- Pages: `/despre`, `/catering-gradinite` (now holds the kids' 4-week menu, `#meniu`), `/meniul-zilei`
+  (Atelier Board, office lunch), `/evenimente-private`, `/evenimente-sportive`, `/contact` (one form, four kinds;
+  `?tip=copii|birou|privat|sport` preselects). Old `/meniu` and `/evenimente` 301 to their new homes.
+- Claims the client wrote but hasn't backed up (nutritionist, allergen lists, vegetarian option for kids, calories)
+  are wrapped in `Unconfirmed.astro`: visible with a yellow tag on the preview, absent from the live build.
+- Office menu: fill `src/data/menu-birou.ts`; until then the page shows "menu coming soon".
+- Event galleries: `node tools/galerii.mjs <private|sportive> "<folder cu poze>" "Titlu"` → resized webp in
+  `public/poze-galerii/...`; albums appear automatically (`src/data/galleries.ts`). The live site shows the
+  "Galerii foto" card only once a category has albums.
+
 ## Before launch
 
 1. **Form:** handled by `public/trimite-oferta.php` on the cPanel host: emails marius@bucatarulcopiilor.ro and keeps a copy in `~/oferte-site.log` (outside public_html). Send a test request after every upload. In cPanel, *Email Deliverability* should show SPF/DKIM as valid.

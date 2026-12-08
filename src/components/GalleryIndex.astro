@@ -1,0 +1,48 @@
+---
+// The folders of one gallery category: one card per event (cover + title + photo count).
+import Base from '../layouts/Base.astro';
+import Photo from './Photo.astro';
+import { albums, categories, type Category } from '../data/galleries';
+interface Props { category: Category }
+const { category } = Astro.props;
+const cat = categories[category];
+const list = albums(category);
+---
+<Base title={cat.title} description={`Poze de la ${cat.parentTitle.toLowerCase()} unde am gătit: fiecare eveniment are galeria lui.`}>
+  <section class="gx">
+    <div class="wrap">
+      <p class="crumbs"><a href={cat.parent}>{cat.parentTitle}</a> <span aria-hidden="true">/</span> Galerii foto</p>
+      <div class="section-head">
+        <h1>Galerii foto</h1>
+        <p>{list.length ? 'Alegeți un eveniment ca să vedeți pozele.' : 'Pozele de la evenimente le adăugăm în curând.'}</p>
+      </div>
+      {list.length > 0 && (
+        <ul class="albums">
+          {list.map((a) => (
+            <li>
+              <a href={`/galerie/${a.slug}`} class="album">
+                <Photo shot={a.slug} src={a.cover} brief={`${a.title}: coperta galeriei`} ratio="4 / 3" />
+                <h2>{a.title}</h2>
+                <p>{a.photos.length} {a.photos.length === 1 ? 'poză' : 'poze'}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p class="back"><a href={cat.parent} class="link-draw">Înapoi la {cat.parentTitle.toLowerCase()}</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .gx { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--section-y); }
+  .crumbs { font-size: var(--step--1); color: var(--ink-muted); margin-bottom: var(--s-4); }
+  .crumbs a { color: var(--ink-muted); }
+  .albums { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); }
+  .album { display: grid; gap: var(--s-3); text-decoration: none; color: inherit; }
+  .album h2 { font-size: var(--step-2); }
+  .album:hover h2 { color: var(--rosie); }
+  .album p { color: var(--ink-muted); font-size: var(--step--1); }
+  .back { margin-top: var(--s-8); }
+  @media (max-width: 900px) { .albums { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .albums { grid-template-columns: 1fr; } }
+</style>

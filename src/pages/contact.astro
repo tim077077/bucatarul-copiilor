@@ -4,12 +4,12 @@ import OfferForm from '../components/OfferForm.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 ---
-<Base title="Cere o ofertă" description="Cereți o ofertă de catering pentru creșă, grădiniță sau afterschool. Sunați la 0743 064 433 sau completați formularul. Bucătarul copiilor, Ghiroda, Timiș.">
+<Base title="Cere o ofertă" description="Cereți o ofertă: catering pentru grădiniță, școală sau after school, meniul zilei la birou, evenimente private sau sportive. Sunați la 0743 064 433 sau completați formularul.">
   <section class="contact">
     <div class="wrap contact__grid">
       <div class="contact__intro">
         <h1>Cere o ofertă</h1>
-        <p class="lead">Completați formularul și vă trimitem prețul pe porție și un exemplu de meniu pentru copiii voștri. Fără niciun angajament.</p>
+        <p class="lead">Alegeți pentru ce cereți oferta, completați câteva detalii și vă trimitem o propunere de meniu și prețul. Fără niciun angajament.</p>
         <ul class="contact__list">
           <li><Icon name="phone" size={24} /><div><p class="k">Telefon</p><a href={site.phoneHref} class="tabular">{site.phone}</a></div></li>
           <li><Icon name="whatsapp-logo" size={24} /><div><p class="k">WhatsApp</p><a href={site.whatsappHref} rel="noopener" target="_blank">Scrieți-ne pe WhatsApp</a></div></li>
@@ -18,7 +18,7 @@ import { site } from '../data/site';
         </ul>
       </div>
       <div class="contact__form">
-        <OfferForm variant="full" id="oferta" />
+        <OfferForm kind="pick" id="oferta" />
       </div>
     </div>
   </section>

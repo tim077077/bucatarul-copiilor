@@ -1,82 +1,191 @@
 ---
-// Offer request. Posted to /trimite-oferta.php on the cPanel hosting, which emails Marius's inbox.
+// Offer request, posted to /trimite-oferta.php on the cPanel hosting, which emails Marius's inbox.
+// One form, four kinds of request (src/data/site.ts offerKinds). kind="pick" shows a chooser first
+// (the /contact page, preselected with ?tip=...); the groups not chosen are disabled, so they are
+// neither validated nor sent.
 import Button from './Button.astro';
-interface Props { variant?: 'full' | 'short' | 'event'; id?: string; dark?: boolean }
-const { variant = 'full', id = 'oferta', dark = false } = Astro.props;
+import { offerKinds, type OfferKind } from '../data/site';
+interface Props { kind?: OfferKind | 'pick'; compact?: boolean; id?: string; dark?: boolean }
+const { kind = 'pick', compact = false, id = 'oferta', dark = false } = Astro.props;
+const shown = (k: OfferKind) => kind === 'pick' || kind === k;
+const pills = (name: string, values: string[], checked = 0) => values.map((v, i) => ({ name, v, checked: i === checked }));
 ---
-<form class:list={['form', `form--${variant}`, { 'form--dark': dark }]} id={id} action="/trimite-oferta.php" method="POST" novalidate data-form>
+<form class:list={['form', { 'form--compact': compact, 'form--dark': dark }]} id={id} action="/trimite-oferta.php" method="POST" novalidate data-form data-kind={kind}>
   <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  {kind !== 'pick' && <input type="hidden" name="tip_cerere" value={kind} />}
 
   <div class="form__grid">
+    {kind === 'pick' && (
+      <fieldset class="field field--wide kinds">
+        <legend>Pentru ce cereți oferta?</legend>
+        <div class="kinds__list">
+          {offerKinds.map((k, i) => (
+            <label class="kind"><input type="radio" name="tip_cerere" value={k.id} checked={i === 0} data-kind-pick /><span>{k.label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+    )}
+
     <div class="field">
       <label for={`${id}-nume`}>Numele vostru</label>
       <input id={`${id}-nume`} name="nume" autocomplete="name" required />
       <p class="field__err" data-err="Scrieți numele, ca să știm pe cine căutăm."></p>
     </div>
 
-    {variant !== 'event' && (
-      <div class="field">
-        <label for={`${id}-inst`}>Instituția</label>
-        <input id={`${id}-inst`} name="institutia" autocomplete="organization" placeholder="ex. Grădinița Albinuța" required />
-        <p class="field__err" data-err="Scrieți numele creșei, grădiniței sau afterschool-ului."></p>
+    {shown('copii') && (
+      <div class="group" data-group="copii">
+        <div class="field">
+          <label for={`${id}-inst`}>Instituția</label>
+          <input id={`${id}-inst`} name="institutia" autocomplete="organization" placeholder="ex. Grădinița Albinuța" required />
+          <p class="field__err" data-err="Scrieți numele grădiniței, școlii sau after school-ului."></p>
+        </div>
+        {!compact && (
+          <fieldset class="field field--wide">
+            <legend>Tipul unității</legend>
+            <div class="pills">
+              {pills('tip', ['Creșă', 'Grădiniță', 'Școală', 'After school'], 1).map((p) => (
+                <label class="pill"><input type="radio" name={p.name} value={p.v} checked={p.checked} /><span>{p.v}</span></label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+        <div class="field">
+          <label for={`${id}-nrc`}>Număr aproximativ de copii</label>
+          <input id={`${id}-nrc`} name="nr_copii" type="number" inputmode="numeric" min="1" required />
+          <p class="field__err" data-err="Scrieți un număr aproximativ, chiar și estimat."></p>
+        </div>
+        {!compact && (
+          <>
+            <fieldset class="field field--wide">
+              <legend>Ce meniu vă interesează?</legend>
+              <div class="pills">
+                {pills('meniu', ['Meniul de prânz', 'Meniul complet', 'Nu știu încă'], 2).map((p) => (
+                  <label class="pill"><input type="radio" name={p.name} value={p.v} checked={p.checked} /><span>{p.v}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for={`${id}-locc`}>Localitatea</label>
+              <input id={`${id}-locc`} name="localitatea" autocomplete="address-level2" placeholder="ex. Timișoara" />
+            </div>
+            <div class="field">
+              <label for={`${id}-varste`}>Vârstele copiilor <span class="opt">(opțional)</span></label>
+              <input id={`${id}-varste`} name="varste" placeholder="ex. 2–6 ani" />
+            </div>
+            <div class="field">
+              <label for={`${id}-startc`}>De când ați începe? <span class="opt">(opțional)</span></label>
+              <input id={`${id}-startc`} name="data_start" type="date" />
+            </div>
+            <fieldset class="field field--wide">
+              <legend>Aveți copii cu alergii sau care nu mănâncă carne?</legend>
+              <div class="pills">
+                {pills('alergii', ['Da', 'Nu', 'Nu știu încă'], 2).map((p) => (
+                  <label class="pill"><input type="radio" name={p.name} value={p.v} checked={p.checked} /><span>{p.v}</span></label>
+                ))}
+              </div>
+            </fieldset>
+          </>
+        )}
       </div>
     )}
 
-    {variant === 'full' && (
-      <fieldset class="field field--wide">
-        <legend>Tipul unității</legend>
-        <div class="pills">
-          {['Creșă', 'Grădiniță', 'Afterschool', 'Altceva'].map((t, i) => (
-            <label class="pill"><input type="radio" name="tip" value={t} checked={i === 1} /><span>{t}</span></label>
-          ))}
+    {shown('birou') && (
+      <div class="group" data-group="birou">
+        <div class="field">
+          <label for={`${id}-firma`}>Compania <span class="opt">(opțional)</span></label>
+          <input id={`${id}-firma`} name="firma" autocomplete="organization" />
         </div>
-      </fieldset>
+        <div class="field">
+          <label for={`${id}-nrp`}>Câte porții pe zi, aproximativ</label>
+          <input id={`${id}-nrp`} name="nr_portii" type="number" inputmode="numeric" min="1" required />
+          <p class="field__err" data-err="Scrieți un număr aproximativ de porții."></p>
+        </div>
+        <div class="field">
+          <label for={`${id}-adr`}>Unde livrăm</label>
+          <input id={`${id}-adr`} name="localitatea" autocomplete="street-address" placeholder="ex. birou în Timișoara, zona Iulius" required />
+          <p class="field__err" data-err="Spuneți-ne localitatea sau zona de livrare."></p>
+        </div>
+        {!compact && (
+          <>
+            <div class="field">
+              <label for={`${id}-startb`}>De când ați începe? <span class="opt">(opțional)</span></label>
+              <input id={`${id}-startb`} name="data_start" type="date" />
+            </div>
+            <fieldset class="field field--wide">
+              <legend>Ce variantă vă interesează?</legend>
+              <div class="pills">
+                {pills('varianta', ['Clasic', 'Vegetarian', 'Ambele'], 2).map((p) => (
+                  <label class="pill"><input type="radio" name={p.name} value={p.v} checked={p.checked} /><span>{p.v}</span></label>
+                ))}
+              </div>
+            </fieldset>
+          </>
+        )}
+      </div>
     )}
 
-    {variant === 'event' && (
-      <>
+    {shown('privat') && (
+      <div class="group" data-group="privat">
         <div class="field">
-          <label for={`${id}-ev`}>Tipul evenimentului</label>
-          <input id={`${id}-ev`} name="eveniment" placeholder="ex. concurs de alergare, tabără, aniversare" required />
+          <label for={`${id}-evp`}>Tipul evenimentului</label>
+          <input id={`${id}-evp`} name="eveniment" placeholder="ex. botez, aniversare, petrecere de firmă" required />
           <p class="field__err" data-err="Spuneți-ne pe scurt ce fel de eveniment organizați."></p>
         </div>
         <div class="field">
-          <label for={`${id}-data`}>Data evenimentului</label>
-          <input id={`${id}-data`} name="data_eveniment" type="date" required />
+          <label for={`${id}-datap`}>Data evenimentului</label>
+          <input id={`${id}-datap`} name="data_eveniment" type="date" required />
           <p class="field__err" data-err="Alegeți data evenimentului."></p>
         </div>
-      </>
+        <div class="field">
+          <label for={`${id}-nrpp`}>Număr aproximativ de invitați</label>
+          <input id={`${id}-nrpp`} name="nr_persoane" type="number" inputmode="numeric" min="1" required />
+          <p class="field__err" data-err="Scrieți un număr aproximativ, chiar și estimat."></p>
+        </div>
+        <div class="field">
+          <label for={`${id}-locp`}>Locul evenimentului <span class="opt">(opțional)</span></label>
+          <input id={`${id}-locp`} name="localitatea" placeholder="ex. restaurant, sediul firmei, acasă" />
+        </div>
+        {!compact && (
+          <fieldset class="field field--wide">
+            <legend>Cum vreți să vă ajutăm?</legend>
+            <div class="pills">
+              {pills('format', ['Livrăm preparatele gata aranjate', 'Venim cu echipa la eveniment', 'Nu știu încă'], 2).map((p) => (
+                <label class="pill"><input type="radio" name={p.name} value={p.v} checked={p.checked} /><span>{p.v}</span></label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+      </div>
     )}
 
-    <div class="field">
-      <label for={`${id}-nr`}>{variant === 'event' ? 'Număr aproximativ de persoane' : 'Număr aproximativ de copii'}</label>
-      <input id={`${id}-nr`} name={variant === 'event' ? 'nr_persoane' : 'nr_copii'} type="number" inputmode="numeric" min="1" required />
-      <p class="field__err" data-err="Scrieți un număr aproximativ, chiar și estimat."></p>
-    </div>
-
-    {variant === 'full' && (
-      <>
+    {shown('sport') && (
+      <div class="group" data-group="sport">
         <div class="field">
-          <label for={`${id}-loc`}>Localitatea</label>
-          <input id={`${id}-loc`} name="localitatea" autocomplete="address-level2" placeholder="ex. Timișoara" />
+          <label for={`${id}-evs`}>Tipul evenimentului</label>
+          <input id={`${id}-evs`} name="eveniment" placeholder="ex. concurs de alergare, tabără, competiție" required />
+          <p class="field__err" data-err="Spuneți-ne pe scurt ce fel de eveniment organizați."></p>
         </div>
         <div class="field">
-          <label for={`${id}-varste`}>Vârstele copiilor <span class="opt">(opțional)</span></label>
-          <input id={`${id}-varste`} name="varste" placeholder="ex. 2–6 ani" />
+          <label for={`${id}-datas`}>Data evenimentului</label>
+          <input id={`${id}-datas`} name="data_eveniment" type="date" required />
+          <p class="field__err" data-err="Alegeți data evenimentului."></p>
         </div>
         <div class="field">
-          <label for={`${id}-start`}>De când ați începe? <span class="opt">(opțional)</span></label>
-          <input id={`${id}-start`} name="data_start" type="date" />
+          <label for={`${id}-nrps`}>Număr aproximativ de participanți</label>
+          <input id={`${id}-nrps`} name="nr_persoane" type="number" inputmode="numeric" min="1" required />
+          <p class="field__err" data-err="Scrieți un număr aproximativ, chiar și estimat."></p>
         </div>
-        <fieldset class="field field--wide">
-          <legend>Aveți copii cu alergii sau regim special?</legend>
-          <div class="pills">
-            {['Da', 'Nu', 'Nu știu încă'].map((t, i) => (
-              <label class="pill"><input type="radio" name="alergii" value={t} checked={i === 2} /><span>{t}</span></label>
-            ))}
-          </div>
-        </fieldset>
-      </>
+        <div class="field">
+          <label for={`${id}-locs`}>Localitatea</label>
+          <input id={`${id}-locs`} name="localitatea" autocomplete="address-level2" required />
+          <p class="field__err" data-err="Scrieți localitatea unde are loc evenimentul."></p>
+        </div>
+        <div class="field">
+          <label for={`${id}-judet`}>Județul</label>
+          <input id={`${id}-judet`} name="judet" autocomplete="address-level1" placeholder="ex. Timiș" required />
+          <p class="field__err" data-err="Scrieți județul."></p>
+        </div>
+      </div>
     )}
 
     <div class="field">
@@ -85,18 +194,16 @@ const { variant = 'full', id = 'oferta', dark = false } = Astro.props;
       <p class="field__err" data-err="Scrieți un număr de telefon valid, ex. 0743 064 433."></p>
     </div>
 
-    {variant !== 'short' && (
-      <div class="field">
-        <label for={`${id}-email`}>Email <span class="opt">(opțional)</span></label>
-        <input id={`${id}-email`} name="email" type="email" autocomplete="email" />
-        <p class="field__err" data-err="Adresa de email pare incompletă. Verificați @ și domeniul."></p>
-      </div>
-    )}
+    <div class="field">
+      <label for={`${id}-email`}>Email <span class="opt">(opțional)</span></label>
+      <input id={`${id}-email`} name="email" type="email" autocomplete="email" />
+      <p class="field__err" data-err="Adresa de email pare incompletă. Verificați @ și domeniul."></p>
+    </div>
 
-    {variant !== 'short' && (
+    {!compact && (
       <div class="field field--wide">
         <label for={`${id}-msg`}>Mesaj <span class="opt">(opțional)</span></label>
-        <textarea id={`${id}-msg`} name="mesaj" rows="4" placeholder="Orice detaliu ne ajută: mesele de care aveți nevoie, ora livrării, alergii."></textarea>
+        <textarea id={`${id}-msg`} name="mesaj" rows="4" placeholder="Orice detaliu ne ajută: ce mese vă trebuie, ora livrării, alergii, buget."></textarea>
       </div>
     )}
 
@@ -121,7 +228,18 @@ const { variant = 'full', id = 'oferta', dark = false } = Astro.props;
   .form { --fbg: var(--surface); --fink: var(--ink); --flabel: var(--ink-head); --fline: var(--line-strong); position: relative; }
   .form--dark { --flabel: var(--on-green); }
   .form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
-  .form--short .form__grid { grid-template-columns: repeat(2, 1fr); }
+  .group { display: contents; }
+  .group[hidden] { display: none; }
+  .kinds__list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kind input { position: absolute; opacity: 0; pointer-events: none; }
+  .kind span {
+    display: flex; align-items: center; min-height: 56px; height: 100%; padding: 10px 16px; border-radius: var(--r-input);
+    border: 1.5px solid var(--fline); background: var(--fbg); color: var(--ink-head); font-weight: 700; cursor: pointer; line-height: 1.3;
+    transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+  }
+  .kind span:hover { border-color: var(--patrunjel); }
+  .kind input:checked + span { background: var(--patrunjel); border-color: var(--patrunjel); color: var(--on-green); }
+  .kind input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
   .field { display: grid; gap: 6px; border: 0; padding: 0; min-width: 0; align-content: start; }
   .field--wide { grid-column: 1 / -1; }
   label, legend { font-weight: 700; font-size: 0.9375rem; color: var(--flabel); }
@@ -173,7 +291,7 @@ const { variant = 'full', id = 'oferta', dark = false } = Astro.props;
   .form.is-done > :not(.form__done) { display: none; }
 
   @media (max-width: 640px) {
-    .form__grid, .form--short .form__grid { grid-template-columns: 1fr; }
+    .form__grid, .kinds__list { grid-template-columns: 1fr; }
     .form__foot :global(.btn) { width: 100%; }
   }
 </style>
@@ -184,6 +302,21 @@ const { variant = 'full', id = 'oferta', dark = false } = Astro.props;
       if (form.dataset.ready) return;
       form.dataset.ready = '1';
       const status = form.querySelector<HTMLElement>('[data-status]')!;
+      // Chooser: show only the chosen group; disabled fields are neither validated nor sent
+      const picks = [...form.querySelectorAll<HTMLInputElement>('[data-kind-pick]')];
+      const groups = [...form.querySelectorAll<HTMLElement>('[data-group]')];
+      const showKind = (k: string) => groups.forEach((g) => {
+        const on = g.dataset.group === k;
+        g.hidden = !on;
+        g.querySelectorAll<HTMLInputElement>('input, textarea, select').forEach((el) => { el.disabled = !on; });
+      });
+      if (picks.length) {
+        const want = new URLSearchParams(location.search).get('tip');
+        const start = picks.find((p) => p.value === want) ?? picks.find((p) => p.checked) ?? picks[0];
+        start.checked = true;
+        showKind(start.value);
+        picks.forEach((p) => p.addEventListener('change', () => { if (p.checked) { showKind(p.value); status.textContent = ''; } }));
+      }
       const done = form.querySelector<HTMLElement>('[data-done]')!;
 
       const check = (input: HTMLInputElement | HTMLTextAreaElement) => {

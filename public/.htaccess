@@ -11,6 +11,10 @@ RewriteRule ^(.*)$ https://www.bucatarulcopiilor.ro/$1 [R=301,L]
 # Old WordPress addresses go home
 RewriteRule ^(landing|feed|comments|wp-admin|wp-login\.php|xmlrpc\.php)(/.*)?$ / [R=301,L]
 
+# Pages merged in the Dec 2026 restructure
+RewriteRule ^meniu(\.html)?/?$ /catering-gradinite#meniu [R=301,NE,L]
+RewriteRule ^evenimente(\.html)?/?$ /evenimente-sportive [R=301,L]
+
 # /pagina.html -> /pagina (clean URLs)
 RewriteRule ^index\.html$ / [R=301,L]
 RewriteCond %{THE_REQUEST} \s/([^.?\s]+)\.html[\s?]

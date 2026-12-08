@@ -1,0 +1,60 @@
+---
+// Copy: the client's brief (Dec 2026), "Evenimente private sau corporate".
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import GalleryLink from '../components/GalleryLink.astro';
+
+const ways = [
+  { title: 'Livrăm preparatele gata aranjate', text: 'La locul și ora stabilite.' },
+  { title: 'Venim cu echipa noastră la eveniment', text: 'Când evenimentul o cere, suntem prezenți alături de dumneavoastră: pregătim, servim și avem grijă ca totul să meargă perfect. Prezența noastră aduce un plus de valoare evenimentului și le oferă invitaților o experiență pe care o vor ține minte.' },
+];
+const menus = [
+  { title: 'Brunch', text: 'Preparate calde și reci, pentru dimineți sau prânzuri relaxate.' },
+  { title: 'Platouri cu charcuterie', text: 'Mezeluri, brânzeturi și gustări aranjate cu grijă.' },
+  { title: 'Live cooking', text: 'Preparate gătite pe loc, în fața invitaților.' },
+  { title: 'Bufet sau meniu servit', text: 'Pentru petreceri, aniversări și evenimente de firmă.' },
+];
+---
+<Base title="Evenimente private și corporate" description="Atelier Board by Bucătarul Copiilor: catering pentru petreceri de firmă, aniversări, botezuri și întâlniri cu partenerii. Brunch, platouri, live cooking, bufet sau meniu servit.">
+  <PageHero eyebrow="Atelier Board by Bucătarul Copiilor" title="Evenimente private și corporate" lead="Nu livrăm doar mâncare, ci o experiență. Fie că organizați o petrecere de Crăciun pentru echipă, o aniversare, un botez sau o întâlnire cu partenerii, ne ocupăm de tot ce ține de mâncare, ca dumneavoastră să vă puteți bucura de eveniment alături de invitați." shot="EP1" brief="Masă de bufet aranjată la un eveniment de firmă: platouri, brunch, lumini calde." cta="Cere o ofertă pentru eveniment" ctaHref="#cerere-privat" />
+
+  <section class="section section--alt" aria-labelledby="cum-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="cum-h">În funcție de eveniment, vă putem ajuta în două feluri</h2>
+      </div>
+      <ol class="ways">
+        {ways.map((w) => <li><h3>{w.title}</h3><p>{w.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ce-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ce-h">Ce pregătim</h2>
+        <p>Pentru fiecare eveniment pregătim un meniu potrivit numărului de invitați și stilului pe care îl doriți.</p>
+      </div>
+      <ul class="menus">
+        {menus.map((m) => <li><h3>{m.title}</h3><p>{m.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <GalleryLink category="private" />
+
+  <CtaBand kind="privat" compact={false} id="cerere-privat" title="Organizați un eveniment?" text="Ne spuneți data, locul și numărul de invitați, iar noi vă trimitem o propunere de meniu și prețul." />
+</Base>
+<style>
+  .ways { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); counter-reset: w; }
+  .ways li { counter-increment: w; background: var(--surface); border-radius: var(--r-card); padding: var(--s-6); box-shadow: var(--shadow-1); }
+  .ways li::before { content: counter(w); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--rosie); color: #fff; font-weight: 700; margin-bottom: var(--s-4); }
+  .ways h3 { margin-bottom: var(--s-2); }
+  .ways p, .menus p { color: var(--ink-muted); }
+  .menus { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-6); }
+  .menus li { border-top: 2px solid var(--patrunjel); padding-top: var(--s-4); }
+  .menus h3 { font-size: var(--step-1); margin-bottom: var(--s-2); }
+  @media (max-width: 980px) { .menus { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .ways, .menus { grid-template-columns: 1fr; } }
+</style>

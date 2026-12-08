@@ -1,0 +1,39 @@
+---
+// Copy: the client's brief (Dec 2026), "7. Evenimente Sportive". Form adds locality + county (client's request).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import GalleryLink from '../components/GalleryLink.astro';
+
+const offers = [
+  { title: 'Concursuri de alergare', text: 'Fructe, gustări și băuturi la start, la punctele de alimentare de pe traseu și la finish.' },
+  { title: 'Tabere sportive', text: 'Mese calde și gustări pentru toate zilele taberei, cu meniuri potrivite efortului fizic.' },
+  { title: 'Brunch-ul de la finish', text: 'Un bufet cald și variat pentru participanți, voluntari și organizatori, care aduce un plus de savoare și de atmosferă evenimentului vostru.' },
+];
+---
+<Base title="Catering pentru evenimente sportive" description="Catering pentru concursuri de alergare, tabere sportive și competiții: fructe, gustări și băuturi pe traseu, mese calde și brunch la finish.">
+  <PageHero title="Evenimente sportive" lead="Credem că un corp sănătos are nevoie de două lucruri: mâncare bună și mișcare. De ani de zile gătim sănătos, iar sportul este cealaltă jumătate a poveștii. De aceea ne bucurăm să fim alături de evenimentele care îi pun pe oameni, mici și mari, în mișcare." shot="E1" brief="Masă lungă cu fructe proaspete și gustări la un concurs de alergare, în aer liber." cta="Cere o ofertă pentru eveniment" ctaHref="#cerere-sport" />
+
+  <section class="section section--alt" aria-labelledby="ce-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ce-h">Ce putem pregăti</h2>
+        <p>Știm cât contează energia la un eveniment sportiv. La concursuri, tabere sau competiții, ne ocupăm ca sportivii, voluntarii și publicul să aibă la îndemână tot ce le trebuie, de la start până după linia de sosire.</p>
+      </div>
+      <ul class="offers">
+        {offers.map((o) => <li><h3>{o.title}</h3><p>{o.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <GalleryLink category="sportive" />
+
+  <CtaBand kind="sport" compact={false} id="cerere-sport" title="Organizați un eveniment sportiv?" text="Ne adaptăm numărului de participanți, traseului și programului competiției. Ne spuneți data, locul și câți participanți așteptați, iar noi vă trimitem o propunere de meniu și prețul." />
+</Base>
+<style>
+  .offers { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); }
+  .offers li { background: var(--surface); border-radius: var(--r-card); padding: var(--s-6); box-shadow: var(--shadow-1); }
+  .offers h3 { margin-bottom: var(--s-2); }
+  .offers p { color: var(--ink-muted); }
+  @media (max-width: 900px) { .offers { grid-template-columns: 1fr; } }
+</style>

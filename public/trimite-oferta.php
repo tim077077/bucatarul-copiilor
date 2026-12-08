@@ -41,11 +41,18 @@ $hits[] = time();
 @file_put_contents($rl, json_encode(array_values($hits)), LOCK_EX);
 
 // Fields
+$kinds = [
+  'copii'  => 'catering grădiniță / școală',
+  'birou'  => 'meniul zilei (birou)',
+  'privat' => 'eveniment privat / corporate',
+  'sport'  => 'eveniment sportiv',
+];
 $labels = [
-  'nume' => 'Nume', 'institutia' => 'Instituția', 'tip' => 'Tip unitate', 'nr_copii' => 'Număr copii',
-  'eveniment' => 'Eveniment', 'data_eveniment' => 'Data evenimentului', 'nr_persoane' => 'Număr persoane',
-  'localitatea' => 'Localitatea', 'varste' => 'Vârste', 'data_start' => 'Data de început', 'alergii' => 'Alergii',
-  'telefon' => 'Telefon', 'email' => 'Email', 'mesaj' => 'Mesaj',
+  'nume' => 'Nume', 'institutia' => 'Instituția', 'tip' => 'Tip unitate', 'nr_copii' => 'Număr copii', 'meniu' => 'Meniu dorit',
+  'firma' => 'Compania', 'nr_portii' => 'Porții pe zi', 'varianta' => 'Variantă',
+  'eveniment' => 'Eveniment', 'data_eveniment' => 'Data evenimentului', 'nr_persoane' => 'Număr persoane', 'format' => 'Format',
+  'localitatea' => 'Localitatea / locul', 'judet' => 'Județul', 'varste' => 'Vârste', 'data_start' => 'Data de început',
+  'alergii' => 'Alergii / fără carne', 'telefon' => 'Telefon', 'email' => 'Email', 'mesaj' => 'Mesaj',
 ];
 $d = [];
 foreach ($labels as $k => $_) $d[$k] = field($k, $k === 'mesaj' ? 3000 : 200);
@@ -55,9 +62,10 @@ if (($_POST['gdpr'] ?? '') !== 'acord') answer(false, 'Este nevoie de acordul pe
 $email = filter_var($d['email'], FILTER_VALIDATE_EMAIL) ? $d['email'] : '';
 
 // Email
-$isEvent = $d['eveniment'] !== '';
-$subject = ($isEvent ? 'Cerere ofertă eveniment' : 'Cerere ofertă catering') . ' – ' . one_line($d['institutia'] ?: $d['nume']);
-$body = "Cerere nouă de pe " . SITE . " (" . date('d.m.Y H:i') . ")\n\n";
+$kind = (string)($_POST['tip_cerere'] ?? '');
+if (!isset($kinds[$kind])) $kind = $d['eveniment'] !== '' ? 'privat' : 'copii';
+$subject = 'Cerere ofertă ' . $kinds[$kind] . ' – ' . one_line($d['institutia'] ?: ($d['firma'] ?: $d['nume']));
+$body = "Cerere nouă de pe " . SITE . " (" . date('d.m.Y H:i') . ")\nTip: " . $kinds[$kind] . "\n\n";
 foreach ($labels as $k => $label) if ($d[$k] !== '') $body .= $label . ':' . str_repeat(' ', max(1, 22 - mb_strlen($label . ':'))) . ($k === 'mesaj' ? "\n" : '') . $d[$k] . "\n";
 $body .= "\nAcord prelucrare date: da\n";
 if ($email === '') $body .= "\n(Nu a lăsat email: răspundeți la telefon.)\n";
@@ -72,6 +80,6 @@ if ($email !== '') $headers[] = 'Reply-To: ' . one_line($email);
 $sent = @mail(TO, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers), '-f' . FROM);
 
 // Copy outside the web root (delete old entries when no longer needed, see the privacy page)
-@file_put_contents(LOG_FILE, json_encode(['la' => date('c'), 'trimis' => $sent] + $d, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
+@file_put_contents(LOG_FILE, json_encode(['la' => date('c'), 'trimis' => $sent, 'tip_cerere' => $kind] + $d, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
 
 $sent ? answer(true) : answer(false, 'Cererea nu a plecat. Sunați-ne la 0743 064 433.', 500);

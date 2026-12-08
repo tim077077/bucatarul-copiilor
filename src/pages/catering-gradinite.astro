@@ -1,38 +1,54 @@
 ---
+// Copy: the client's brief (Dec 2026), "5. Catering grădiniță, școală și after school".
+// From "Cum arată o zi cu noi" down the page stays as it was (client's request).
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
+import MenuBoard from '../components/MenuBoard.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Unconfirmed from '../components/Unconfirmed.astro';
 import { faqSchema } from '../data/faq';
+import { site, isDraft } from '../data/site';
 
-const ages = [
-  { id: 'cresa', title: 'Creșă', age: '1–3 ani', shot: 'A1', brief: 'Copil mic mâncând cu lingurița, fotografiat din spate.',
-    points: ['Texturi adaptate: piureuri, bucăți mici, fără condimente iuți', 'Porții mici, potrivite vârstei', 'Mic dejun, prânz cald și gustare'] },
-  { id: 'gradinita', title: 'Grădiniță', age: '3–6 ani', shot: 'A2', brief: 'Grupă de grădiniță la masa de prânz, fără fețe identificabile.',
-    points: ['Trei mese pe zi, cu supă sau ciorbă și fel principal la prânz', 'Gustări făcute în casă', 'Porții adaptate nevoilor fiecărei grupe'] },
-  { id: 'afterschool', title: 'Afterschool', age: '6–12 ani', shot: 'A3', brief: 'Școlari la prânz în afterschool, unghi lateral.',
-    points: ['Prânz complet după școală', 'Gustare pentru după-amiază', 'Porții pentru copii care cresc repede'] },
+const options = [
+  { title: 'Meniul de prânz', text: 'Felul 1 (supă sau ciorbă) și felul 2.' },
+  { title: 'Meniul complet', text: 'Mic dejun, prânz și gustare.' },
 ];
 ---
-<Base title="Catering pentru creșe, grădinițe și afterschool" description="Catering zilnic pentru creșe, grădinițe și afterschool-uri: meniu pe 4 săptămâni, porții pe vârste, livrare caldă, preț fix pe porție." schema={[faqSchema('gradinite')]}>
-  <PageHero title="Catering pentru creșe, grădinițe și afterschool" lead="Mâncare gătită în aceeași dimineață, adaptată vârstei și livrată caldă la voi. De 14 ani, pentru peste 56 de unități." shot="P2" brief="Mâini care porționează mâncarea caldă în recipiente termice pentru livrare." />
+<Base title="Catering pentru grădinițe, școli și after-school-uri" description={`Catering zilnic pentru grădinițe, școli și after-school-uri: meniu pe 4 săptămâni, gătit în aceeași dimineață și livrat cald. De peste ${site.years} ani, în peste ${site.locations} de unități.`} schema={[faqSchema('gradinite')]}>
+  <PageHero title="Catering pentru grădinițe, școli și after-school-uri" lead={`De peste ${site.years} ani, bucătăria noastră din Ghiroda gătește în fiecare zi pentru copii. Am început cu câteva grădinițe, iar astăzi mâncarea noastră ajunge zilnic în peste ${site.locations} de unități din Timișoara și împrejurimi: grădinițe, școli și after-school-uri.`} shot="P2" brief="Mâini care porționează mâncarea caldă în recipiente termice pentru livrare." ctaHref="/contact?tip=copii" />
 
-  <section class="section section--alt" id="varste" aria-labelledby="varste-h">
+  <section class="section section--alt" aria-labelledby="cine-h">
+    <div class="wrap intro">
+      <div class="stack">
+        <h2 id="cine-h">Cine gătește și cum</h2>
+        <p>În spatele fiecărui meniu este Chef Marius, omul care a construit această bucătărie de la zero.
+          {isDraft
+            ? <Unconfirmed>Împreună cu nutriționistul nostru, alcătuiește meniuri pe 4 săptămâni, gândite special pentru copii.</Unconfirmed>
+            : 'El alcătuiește meniuri pe 4 săptămâni, gândite special pentru copii.'}
+          {' '}Meniurile sunt echilibrate și variate, au porții potrivite fiecărei vârste și sunt făcute din ingrediente proaspete, atent selecționate.</p>
+        <p>Începem dimineața devreme. Totul se gătește în aceeași zi și pleacă imediat spre voi, ca mâncarea să ajungă caldă, la ora stabilită.
+          {isDraft
+            ? <Unconfirmed>Pentru copiii cu alergii sau care nu mănâncă carne pregătim variante adaptate, iar pentru fiecare preparat primiți lista de ingrediente și alergeni.</Unconfirmed>
+            : 'Pentru copiii cu alergii pregătim variante adaptate.'}</p>
+      </div>
+      <div class="opts">
+        <h3 class="opts__h">Puteți alege între două variante</h3>
+        <ul>
+          {options.map((o) => <li><h4>{o.title}</h4><p>{o.text}</p></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="meniu" aria-labelledby="meniu-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="varste-h">Meniuri pe vârste</h2>
-        <p>Fiecare grupă de vârstă primește porțiile potrivite pentru ea.</p>
+        <h2 id="meniu-h">Meniul complet, pe 4 săptămâni</h2>
+        <p>Meniul se repetă în ciclu de 4 săptămâni. Alegeți săptămâna și ziua ca să vedeți ce mănâncă copiii.</p>
       </div>
-      <div class="ages" data-reveal="stagger">
-        {ages.map((a) => (
-          <article class="age" id={a.id}>
-            <Photo shot={a.shot} brief={a.brief} ratio="4 / 3" />
-            <h3>{a.title} <span class="pill-age">{a.age}</span></h3>
-            <ul class="ticks">{a.points.map((p) => <li>{p}</li>)}</ul>
-          </article>
-        ))}
-      </div>
+      <MenuBoard id="full-board" size="full" />
     </div>
   </section>
 
@@ -73,13 +89,18 @@ const ages = [
     </div>
   </section>
 
-  <CtaBand />
+  <CtaBand kind="copii" compact={false} id="cerere-copii" />
 </Base>
 <style>
-  .ages { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); }
-  .age { display: grid; gap: var(--s-4); align-content: start; scroll-margin-top: 110px; }
-  .age h3 { display: flex; align-items: baseline; gap: var(--s-3); }
-  .pill-age { font-family: var(--font-body); font-size: var(--step--1); font-weight: 700; color: var(--patrunjel); background: var(--galbenus-100); padding: 3px 10px; border-radius: var(--r-pill); }
+  .intro { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s-8); align-items: center; }
+  .intro p { font-size: var(--step-1); line-height: 1.55; color: var(--ink); }
+  .opts { background: var(--surface); border-radius: var(--r-board); padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); box-shadow: var(--shadow-1); }
+  .opts__h { font-size: var(--step-1); margin-bottom: var(--s-4); }
+  .opts ul { list-style: none; padding: 0; display: grid; gap: var(--s-4); }
+  .opts li { border-top: 2px solid var(--patrunjel); padding-top: var(--s-3); }
+  .opts h4 { font-family: var(--font-display); font-size: var(--step-1); color: var(--ink-head); font-weight: 400; }
+  .opts p { color: var(--ink-muted); }
+  #meniu { scroll-margin-top: 90px; }
   .split { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s-8); align-items: center; }
   .day { display: grid; margin-top: var(--s-6); }
   .day div { display: grid; grid-template-columns: 9rem 1fr; gap: var(--s-4); padding-block: var(--s-4); border-top: 1px dashed var(--line-strong); }
@@ -91,5 +112,5 @@ const ages = [
   .start p { color: var(--ink-muted); }
   .narrow { max-width: 820px; }
   .faq-title { margin-bottom: var(--s-6); }
-  @media (max-width: 900px) { .ages, .start { grid-template-columns: 1fr; } .split { grid-template-columns: 1fr; } .day div { grid-template-columns: 1fr; gap: 2px; } }
+  @media (max-width: 900px) { .intro, .start { grid-template-columns: 1fr; } .split { grid-template-columns: 1fr; } .day div { grid-template-columns: 1fr; gap: 2px; } }
 </style>

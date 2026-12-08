@@ -1,8 +1,9 @@
 ---
 import OfferForm from './OfferForm.astro';
 import { site } from '../data/site';
-interface Props { title?: string; text?: string; variant?: 'short' | 'event'; id?: string }
-const { title = 'Hai să gătim pentru copiii voștri', text = 'Spuneți-ne câți copii aveți și unde vă aflați. Vă trimitem oferta și un exemplu de meniu, fără niciun angajament.', variant = 'short', id = 'cerere' } = Astro.props;
+import type { OfferKind } from '../data/site';
+interface Props { title?: string; text?: string; kind?: OfferKind | 'pick'; compact?: boolean; id?: string }
+const { title = 'Hai să gătim pentru copiii voștri', text = 'Spuneți-ne câți copii aveți și unde vă aflați. Vă trimitem oferta și un exemplu de meniu, fără niciun angajament.', kind = 'copii', compact = true, id = 'cerere' } = Astro.props;
 ---
 <section class="section section--green cta on-green" aria-labelledby={`${id}-h`}>
   <div class="wrap cta__grid">
@@ -11,7 +12,7 @@ const { title = 'Hai să gătim pentru copiii voștri', text = 'Spuneți-ne câ�
       <p class="lead">{text}</p>
       <p class="cta__alt">Preferați telefonul? <a href={site.phoneHref} class="tabular">{site.phone}</a></p>
     </div>
-    <div class="cta__form"><OfferForm variant={variant} id={id} dark /></div>
+    <div class="cta__form"><OfferForm kind={kind} compact={compact} id={id} dark /></div>
   </div>
 </section>
 <style>

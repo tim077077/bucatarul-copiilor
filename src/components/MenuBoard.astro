@@ -3,14 +3,24 @@
 // The menu runs on a 4-week cycle: week buttons (aria-pressed) pick the cycle week,
 // day tabs follow the WAI-ARIA tabs pattern (arrow keys, Home/End).
 import Photo from './Photo.astro';
-import { cycle, meals, cycleStart, shotId, platePhotos } from '../data/menu';
-interface Props { id?: string; size?: 'hero' | 'full' }
-const { id = 'board', size = 'hero' } = Astro.props;
+import * as kids from '../data/menu';
+import type { Week } from '../data/menu';
+// Defaults to the children's menu; the office menu (Atelier Board) passes its own cycle.
+interface Props {
+  id?: string; size?: 'hero' | 'full';
+  cycle?: Week[]; meals?: readonly string[]; cycleStart?: string | null; photos?: Record<string, string>;
+  title?: string; note?: string; mainRow?: number;
+}
+const {
+  id = 'board', size = 'hero', cycle = kids.cycle, meals = kids.meals, cycleStart = kids.cycleStart, photos = kids.platePhotos,
+  title = 'Meniul săptămânii', note = 'Meniul se repetă în ciclu de 4 săptămâni. Gramajele sunt pe porție.', mainRow = 1,
+} = Astro.props;
+const { shotId } = kids;
 const days = cycle[0].days;
 ---
 <div class:list={['board', `board--${size}`]} data-board id={id} data-cycle-start={cycleStart ?? undefined}>
   <div class="board__head">
-    <p class="board__title">Meniul săptămânii</p>
+    <p class="board__title">{title}</p>
     <div class="board__weeks" role="group" aria-label="Săptămâna din ciclul de 4">
       <span class="board__weeklabel" aria-hidden="true">Săpt.</span>
       {cycle.map((_, w) => (
@@ -37,7 +47,7 @@ const days = cycle[0].days;
         {cycle.map((wk, w) => (
           <dl class="board__rows" data-week={w} hidden={w !== 0}>
             {meals.map((m, j) => (
-              <div class:list={['board__row', { 'board__row--main': j === 1 }]} style={`--i:${j}`}>
+              <div class:list={['board__row', { 'board__row--main': j === mainRow }]} style={`--i:${j}`}>
                 <dt>{m}</dt>
                 <dd>{wk.days[i].items[j]}</dd>
               </div>
@@ -50,12 +60,12 @@ const days = cycle[0].days;
       <span class="board__blob" aria-hidden="true"></span>
       {cycle.map((wk, w) => wk.days.map((d, i) => (
         <div class="board__plateimg" data-plate={`${w}-${i}`} hidden={w !== 0 || i !== 0}>
-          <Photo shot={shotId(w, i)} src={platePhotos[shotId(w, i)]} brief={`Farfuria de prânz, săptămâna ${w + 1}, ${d.name.toLowerCase()}: ${d.plate}. Fotografiată de sus.`} ratio="1 / 1" round eager={w === 0 && i === 0} />
+          <Photo shot={shotId(w, i)} src={photos[shotId(w, i)]} brief={`Farfuria de prânz, săptămâna ${w + 1}, ${d.name.toLowerCase()}: ${d.plate}. Fotografiată de sus.`} ratio="1 / 1" round eager={w === 0 && i === 0} />
         </div>
       )))}
     </div>
   </div>
-  <p class="board__note">Meniul se repetă în ciclu de 4 săptămâni. Gramajele sunt pe porție.</p>
+  <p class="board__note">{note}</p>
 </div>
 
 <style>

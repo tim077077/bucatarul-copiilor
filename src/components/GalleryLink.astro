@@ -1,0 +1,31 @@
+---
+// "Galerii foto" card on the events pages. Live site: shown only once that category has albums.
+import Photo from './Photo.astro';
+import { albums, categories, type Category } from '../data/galleries';
+import { isDraft } from '../data/site';
+interface Props { category: Category }
+const { category } = Astro.props;
+const list = albums(category);
+const cat = categories[category];
+---
+{(list.length > 0 || isDraft) && (
+  <section class="section" aria-labelledby={`gal-${category}-h`}>
+    <div class="wrap">
+      <a href={cat.page} class="gl">
+        <Photo shot={`G-${category}`} src={list[0]?.cover} brief="Poză de la unul dintre evenimentele noastre" ratio="16 / 9" />
+        <div class="gl__text">
+          <h2 id={`gal-${category}-h`}>Galerii foto</h2>
+          <p>{list.length ? `Poze de la ${list.length} ${list.length === 1 ? 'eveniment' : 'evenimente'}: ${list.slice(0, 3).map((a) => a.title).join(', ')}${list.length > 3 ? ' și altele' : ''}.` : 'Poze de la evenimentele unde am gătit, pe foldere: fiecare eveniment are galeria lui.'}</p>
+          <span class="link-draw">Vezi galeriile</span>
+        </div>
+      </a>
+    </div>
+  </section>
+)}
+<style>
+  .gl { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s-7); align-items: center; text-decoration: none; color: inherit; }
+  .gl h2 { margin-bottom: var(--s-3); }
+  .gl p { color: var(--ink-muted); margin-bottom: var(--s-4); }
+  .gl:hover h2 { color: var(--rosie); }
+  @media (max-width: 860px) { .gl { grid-template-columns: 1fr; gap: var(--s-5); } }
+</style>

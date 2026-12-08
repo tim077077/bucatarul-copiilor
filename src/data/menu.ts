@@ -4,10 +4,10 @@ export const meals = ['Mic dejun', 'Prânz', 'Gustare'] as const;
 
 export const cycleStart: string | null = null;
 
-export type Day = { id: string; short: string; name: string; items: [string, string, string]; plate: string };
+export type Day = { id: string; short: string; name: string; items: string[]; plate: string };
 export type Week = { days: Day[] };
 
-const D = [
+export const D = [
   { id: 'luni', short: 'Lu', name: 'Luni' },
   { id: 'marti', short: 'Ma', name: 'Marți' },
   { id: 'miercuri', short: 'Mi', name: 'Miercuri' },

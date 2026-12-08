@@ -48,6 +48,15 @@ Salut Marius! Ca să pot pune site-ul online, am nevoie de lucrurile de mai jos.
 - [ ] **Google Business Profile** (fișa ta pe Google Maps): o ai? Dacă da, mă adaugi ca administrator. Ajută mult să apari când cineva caută „catering grădinițe Timișoara".
 - [ ] **Telefonul la îndemână** când facem setările: unele conturi îți trimit un cod prin SMS.
 
+## 6. Structura nouă (din documentul tău) ✅ făcută pe nou.bucatarulcopiilor.ro
+- [ ] **Nutriționist:** în text scrie „împreună cu nutriționistul”. Ai unul cu care colaborezi? Cum îl cheamă? Până confirmi, fraza nu apare pe site-ul public.
+- [ ] **Variantă vegetariană la copii, în fiecare zi:** în meniul pe 4 săptămâni nu apare. Există? Dacă da, trimite-mi preparatele.
+- [ ] **Ingrediente și alergeni pe fiecare preparat:** trimite-mi lista. Fără ea, promisiunea nu apare pe site.
+- [ ] **Calorii și valori nutriționale la cerere:** le ai calculate?
+- [ ] **Meniul Atelier Board** (pe 4 săptămâni, clasic și vegetarian), ca să-l pun pe pagina „Meniul zilei”.
+- [ ] **Poze reprezentative:** Despre noi, Catering grădiniță/școală, Meniul zilei, Evenimente private, Evenimente sportive (câte una, pe orizontală).
+- [ ] **Galerii:** pozele pe foldere, câte un folder pe eveniment, cu numele evenimentului (ex. „Seară grecească”, „Botez”).
+
 ---
 
 **Pe scurt:** meniul pe 4 săptămâni și răspunsurile de la punctele 3 și 4 îmi trebuie primele. Pentru poze: site-ul îl pun online când am măcar portretul tău, 3–4 poze din bucătărie și prânzurile dintr-o săptămână. Restul le adaug pe parcurs.

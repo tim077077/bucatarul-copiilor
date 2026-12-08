@@ -7,7 +7,7 @@ const srv = spawn('npx', ['astro', 'preview', '--port', '4332'], { stdio: 'ignor
 await new Promise((r) => setTimeout(r, 2500));
 const b = await chromium.launch();
 let total = 0;
-for (const path of ['/', '/catering-gradinite', '/evenimente', '/meniu', '/despre', '/contact', '/confidentialitate', '/404']) {
+for (const path of ['/', '/catering-gradinite', '/meniul-zilei', '/evenimente-private', '/evenimente-sportive', '/galerii-private', '/galerie/private-seara-greceasca', '/despre', '/contact', '/confidentialitate', '/404']) {
   for (const w of [1440, 390]) {
     const p = await b.newPage({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
     await p.goto('http://localhost:4332' + path, { waitUntil: 'networkidle' });

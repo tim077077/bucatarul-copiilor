@@ -1,0 +1,59 @@
+---
+// Copy: the client's brief (Dec 2026), "6. Meniul zilei" (Atelier Board, lunch for offices).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import MenuBoard from '../components/MenuBoard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { cycle, meals, cycleStart, platePhotos } from '../data/menu-birou';
+import { site } from '../data/site';
+
+const options = [
+  { title: 'Clasic', text: 'Supă sau ciorbă și fel principal.' },
+  { title: 'Vegetarian', text: 'Supă și fel principal fără carne, la aceleași cantități.' },
+];
+---
+<Base title="Meniul zilei: prânz cald la birou" description="Atelier Board by Bucătarul Copiilor: meniul zilei pentru companii, gătit în aceeași dimineață și livrat cald la birou, de luni până vineri. Variantă clasică și vegetariană.">
+  <PageHero eyebrow="Atelier Board by Bucătarul Copiilor" title="Meniul zilei" lead="Pentru că tot mai multe companii și tot mai mulți clienți ne-au cerut acest lucru, am decis să oferim și un meniu al zilei pentru adulți. Prânzul se gătește în aceeași dimineață și vi-l livrăm cald la birou sau în orice altă locație, în fiecare zi, de luni până vineri." shot="B1" brief="Prânz în caserolă pe un birou: supă și fel principal, lumină de zi." ctaHref="/contact?tip=birou" />
+
+  <section class="section section--alt" aria-labelledby="var-h">
+    <div class="wrap intro">
+      <div class="stack">
+        <h2 id="var-h">Două variante, în fiecare zi</h2>
+        <p class="lead">Meniul este gândit pe 4 săptămâni, cu preparate variate, ingrediente proaspete și porții sățioase. În fiecare zi puteți alege între două variante:</p>
+      </div>
+      <ul class="opts">
+        {options.map((o) => <li><h3>{o.title}</h3><p>{o.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="meniu" aria-labelledby="meniu-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="meniu-h">Meniul pe 4 săptămâni</h2>
+        {cycle.length > 0 && <p>Alegeți săptămâna și ziua ca să vedeți ce gătim.</p>}
+      </div>
+      {cycle.length > 0 ? (
+        <MenuBoard id="office-board" size="full" cycle={cycle} meals={meals} cycleStart={cycleStart} photos={platePhotos} title="Meniul zilei" mainRow={0} note="Meniul se repetă în ciclu de 4 săptămâni." />
+      ) : (
+        <div class="soon">
+          <p class="soon__h">Meniul îl publicăm aici în curând.</p>
+          <p>Până atunci, vi-l trimitem pe email: cereți oferta mai jos sau sunați la <a href={site.phoneHref} class="tabular">{site.phone}</a>.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <CtaBand kind="birou" compact={false} id="cerere-birou" title="Vreți prânzul la birou?" text="Spuneți-ne câte porții vă trebuie zilnic și unde livrăm. Vă trimitem meniul și prețul." />
+</Base>
+<style>
+  .intro { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s-8); align-items: center; }
+  .opts { list-style: none; padding: 0; display: grid; gap: var(--s-4); }
+  .opts li { background: var(--surface); border-radius: var(--r-card); padding: var(--s-5) var(--s-6); box-shadow: var(--shadow-1); }
+  .opts h3 { font-size: var(--step-2); margin-bottom: var(--s-1); }
+  .opts p { color: var(--ink-muted); }
+  .soon { background: var(--menta); border-radius: var(--r-board); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); display: grid; gap: var(--s-3); }
+  .soon a { color: var(--patrunjel-900); font-weight: 700; }
+  .soon__h { font-family: var(--font-display); font-size: var(--step-2); color: var(--ink-head); }
+  @media (max-width: 900px) { .intro { grid-template-columns: 1fr; gap: var(--s-6); } }
+</style>

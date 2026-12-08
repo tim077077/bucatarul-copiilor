@@ -1,0 +1,92 @@
+---
+// One event's photos: a grid of thumbnails that open in a full-screen viewer (arrows, swipe, Esc).
+import Base from '../../layouts/Base.astro';
+import { albums, categories, type Album } from '../../data/galleries';
+export function getStaticPaths() {
+  return albums().map((a) => ({ params: { slug: a.slug }, props: { album: a } }));
+}
+interface Props { album: Album }
+const { album } = Astro.props;
+const cat = categories[album.category];
+---
+<Base title={`${album.title}: galerie foto`} description={`Poze de la ${album.title}, eveniment unde a gătit Bucătarul copiilor.`}>
+  <section class="al">
+    <div class="wrap">
+      <p class="crumbs"><a href={cat.parent}>{cat.parentTitle}</a> <span aria-hidden="true">/</span> <a href={cat.page}>Galerii foto</a></p>
+      <div class="section-head">
+        <h1>{album.title}</h1>
+        <p>{album.photos.length} {album.photos.length === 1 ? 'poză' : 'poze'}. Apăsați pe o poză ca să o vedeți mare.</p>
+      </div>
+      <ul class="grid" data-gallery>
+        {album.photos.map((src, i) => (
+          <li><a href={src} class="thumb" data-index={i}><img src={src} alt={`${album.title}, poza ${i + 1} din ${album.photos.length}`} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" /></a></li>
+        ))}
+      </ul>
+      <p class="back"><a href={cat.page} class="link-draw">Toate galeriile</a></p>
+    </div>
+  </section>
+
+  <dialog class="lb" data-lightbox aria-label={`${album.title}, vizualizare poză`}>
+    <img class="lb__img" alt="" data-lb-img />
+    <p class="lb__count" data-lb-count aria-live="polite"></p>
+    <button type="button" class="lb__btn lb__close" data-lb-close aria-label="Închide">×</button>
+    <button type="button" class="lb__btn lb__prev" data-lb-prev aria-label="Poza anterioară">‹</button>
+    <button type="button" class="lb__btn lb__next" data-lb-next aria-label="Poza următoare">›</button>
+  </dialog>
+</Base>
+<style>
+  .al { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--section-y); }
+  .crumbs { font-size: var(--step--1); color: var(--ink-muted); margin-bottom: var(--s-4); }
+  .crumbs a { color: var(--ink-muted); }
+  .grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--s-3); }
+  .thumb { display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--menta-200); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-out); }
+  .thumb:hover img { transform: scale(1.04); }
+  .back { margin-top: var(--s-8); }
+  .lb { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(10 20 14 / 0.94); color: #fff; }
+  .lb[open] { display: grid; place-items: center; }
+  .lb::backdrop { background: transparent; }
+  .lb__img { max-width: min(94vw, 1600px); max-height: 84dvh; object-fit: contain; border-radius: 8px; }
+  .lb__count { position: absolute; top: 18px; left: 20px; font-size: var(--step--1); color: rgb(255 255 255 / 0.8); }
+  .lb__btn { position: absolute; width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgb(255 255 255 / 0.12); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
+  .lb__btn:hover { background: rgb(255 255 255 / 0.24); }
+  .lb__btn:focus-visible { outline: 3px solid var(--galbenus); outline-offset: 2px; }
+  .lb__close { top: 12px; right: 12px; }
+  .lb__prev, .lb__next { top: 50%; translate: 0 -50%; }
+  .lb__prev { left: 12px; }
+  .lb__next { right: 12px; }
+  @media (max-width: 640px) { .lb__prev, .lb__next { top: auto; bottom: 16px; translate: none; } }
+</style>
+<script>
+  function initGallery() {
+    const grid = document.querySelector<HTMLElement>('[data-gallery]');
+    const lb = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+    if (!grid || !lb || grid.dataset.ready) return;
+    grid.dataset.ready = '1';
+    const links = [...grid.querySelectorAll<HTMLAnchorElement>('a[data-index]')];
+    const img = lb.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const count = lb.querySelector<HTMLElement>('[data-lb-count]')!;
+    let i = 0, opener: HTMLElement | null = null;
+    const show = (n: number) => {
+      i = (n + links.length) % links.length;
+      img.src = links[i].href;
+      img.alt = links[i].querySelector('img')!.alt;
+      count.textContent = `${i + 1} / ${links.length}`;
+    };
+    links.forEach((a, n) => a.addEventListener('click', (e) => { e.preventDefault(); opener = a; show(n); lb.showModal(); }));
+    lb.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(i - 1));
+    lb.querySelector('[data-lb-next]')!.addEventListener('click', () => show(i + 1));
+    lb.querySelector('[data-lb-close]')!.addEventListener('click', () => lb.close());
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('close', () => opener?.focus());
+    lb.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(i + 1);
+      if (e.key === 'ArrowLeft') show(i - 1);
+    });
+    let x0 = 0;
+    lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); });
+  }
+  document.addEventListener('astro:page-load', initGallery);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGallery); else initGallery();
+</script>
