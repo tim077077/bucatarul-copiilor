@@ -61,8 +61,8 @@ import { nav, site } from '../data/site';
   .ftr__anpc img { width: 250px; height: 50px; object-fit: contain; }
   .ftr__base { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); flex-wrap: wrap; border-top: 1px solid rgb(255 249 238 / 0.15); margin-top: var(--s-8); padding-top: var(--s-5); }
   @media (max-width: 920px) { .ftr__grid { grid-template-columns: 1fr 1fr; } .ftr__brand { grid-column: 1 / -1; } }
-  /* room for the fixed MobileBar (shown at <=1080px); declared here so it beats the scoped .ftr padding */
-  @media (max-width: 1080px) { .ftr { padding-bottom: calc(var(--s-6) + 80px + env(safe-area-inset-bottom)); } }
+  /* room for the fixed MobileBar (shown at <=1200px); declared here so it beats the scoped .ftr padding */
+  @media (max-width: 1200px) { .ftr { padding-bottom: calc(var(--s-6) + 80px + env(safe-area-inset-bottom)); } }
   @media (max-width: 520px) {
     /* Phone: page links are already in the burger menu and the bottom bar, so the footer keeps contact only */
     .ftr { padding-top: var(--s-7); }

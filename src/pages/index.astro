@@ -6,8 +6,8 @@ import Button from '../components/Button.astro';
 import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site, isDraft } from '../data/site';
-import * as xmas from '../data/craciun';
-const xmasOpen = (!xmas.example || isDraft) && Date.now() < new Date(xmas.config.deadline).getTime();
+import * as orders from '../data/comenzi';
+const promo = (!orders.example || isDraft) && orders.campaignOn() ? orders.campaign : null;
 
 const services = [
   { href: '/catering-gradinite', title: 'Catering grădiniță, școală și after school', text: 'Mâncare gătită în aceeași dimineață, livrată caldă. Meniu pe 4 săptămâni.', shot: 'H1', brief: 'Farfurie de prânz pentru copii: supă și fel principal, pe o masă de grădiniță.', src: '/photos/meniu/supa-legume.webp' },
@@ -20,10 +20,10 @@ const services = [
   title="Bucătarul copiilor | Catering pentru grădinițe, școli, companii și evenimente"
   description={`Mâncare gătită în aceeași zi, de peste ${site.years} ani: catering pentru grădinițe, școli și after-school-uri, meniul zilei pentru companii și catering pentru evenimente private și sportive.`}
 >
-  {xmasOpen && (
-    <a href="/comenzi-craciun" class="xmas">
-      <span class="xmas__tag">Crăciun {xmas.config.year}</span>
-      <span>Comandați masa de Crăciun: pachete pentru toată familia și preparate la bucată.</span>
+  {promo && (
+    <a href="/comenzi" class="xmas" data-promo-until={promo.deadline}>
+      <span class="xmas__tag">{promo.eyebrow}</span>
+      <span>{promo.banner}</span>
       <span class="xmas__go">Vezi oferta →</span>
     </a>
   )}
@@ -73,6 +73,10 @@ const services = [
 
   <CtaBand kind="pick" title="Cereți o ofertă" text="Alegeți ce vă interesează și lăsați-ne un telefon. Vă răspundem cu o propunere și prețul, fără niciun angajament." />
 </Base>
+<script>
+  // the promo banner disappears by itself after the campaign deadline (the page is static)
+  document.querySelectorAll<HTMLElement>('[data-promo-until]').forEach((el) => { if (Date.now() > new Date(el.dataset.promoUntil!).getTime()) el.remove(); });
+</script>
 
 <style>
   .xmas { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px var(--s-4); padding: 12px var(--s-5); background: var(--patrunjel); color: var(--on-green); text-decoration: none; text-align: center; }

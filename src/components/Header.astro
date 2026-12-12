@@ -52,6 +52,7 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
   .hdr__nav { margin-inline: auto; }
   .hdr__nav ul { display: flex; gap: var(--s-6); list-style: none; padding: 0; }
   .hdr__link {
+    white-space: nowrap;
     color: var(--ink-head); font-weight: 500; text-decoration: none; padding-block: 6px;
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
     transition: background-size var(--t-base) var(--ease-out);
@@ -77,9 +78,9 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
   .menu__contact a { color: var(--on-green); }
   @keyframes menu-in { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0); } }
 
-  @media (max-width: 1360px) { .hdr__phone { display: none; } .hdr__nav ul { gap: var(--s-5); } }
-  @media (max-width: 1180px) { .hdr__in { gap: var(--s-5); } .hdr__nav ul { gap: var(--s-4); } .hdr__link { font-size: 0.9375rem; } }
-  @media (max-width: 1080px) {
+  @media (max-width: 1500px) { .hdr__phone { display: none; } .hdr__nav ul { gap: var(--s-5); } }
+  @media (max-width: 1320px) { .hdr__in { gap: var(--s-5); } .hdr__nav ul { gap: var(--s-4); } .hdr__link { font-size: 0.9375rem; } }
+  @media (max-width: 1200px) {
     .hdr__nav, .hdr__cta { display: none; }
     .hdr__burger { display: block; }
     .hdr__in, .hdr.is-scrolled .hdr__in { height: 4.25rem; }

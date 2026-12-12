@@ -21,6 +21,7 @@ export const nav = [
   { href: '/meniul-zilei', label: 'Meniul zilei', name: 'Meniul zilei' },
   { href: '/evenimente-private', label: 'Evenimente private', name: 'Evenimente private sau corporate' },
   { href: '/evenimente-sportive', label: 'Evenimente sportive', name: 'Evenimente sportive' },
+  { href: '/comenzi', label: 'Comandă online', name: 'Comandă online' },
 ];
 
 // Offer request kinds: one form, four variants (see OfferForm.astro and /contact?tip=...)

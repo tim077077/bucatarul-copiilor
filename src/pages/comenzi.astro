@@ -1,97 +1,123 @@
 ---
-// Christmas orders: packages + dishes by the piece, a cart, and an order form that emails Marius.
-// All content lives in src/data/craciun.ts. While its `example` flag is on, the live site shows only
-// "orders open soon"; the preview shows the example products with a warning.
+// Online orders: a permanent catalog, plus a seasonal campaign on top while it runs (now: Christmas).
+// Cart -> order form -> email to Marius, who confirms by phone. All content: src/data/comenzi.ts.
+// While its `example` flag is on, the live site shows only "orders open soon".
+// The page is static: the switch from campaign to regular shop at the deadline happens in the browser.
 import Base from '../layouts/Base.astro';
-import { example, config, packs, categories, faqs } from '../data/craciun';
+import { example, shop, campaign, campaignOn, packs, categories, faqs, type Pack, type Category } from '../data/comenzi';
 import { site, isDraft } from '../data/site';
 const open = !example || isDraft;
 const lei = (n: number) => `${n.toLocaleString('ro-RO')} lei`;
-const deadline = new Date(config.deadline);
-const deadlineText = deadline.toLocaleString('ro-RO', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Bucharest' });
+const camp = campaignOn() ? campaign : null;
+const deadlineText = camp ? new Date(camp.deadline).toLocaleString('ro-RO', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Bucharest' }) : '';
+const title = camp ? camp.title : 'Comandă online';
+const description = camp
+  ? `${camp.banner} Comenzi până pe ${deadlineText}.`
+  : 'Comandați platouri, ciorbe și preparate gătite de Bucătarul copiilor, cu ridicare din Ghiroda sau livrare.';
+const allPacks: { p: Pack; seasonal: boolean }[] = [...(camp?.packs ?? []).map((p) => ({ p, seasonal: true })), ...packs.map((p) => ({ p, seasonal: false }))];
+const allCats: { c: Category; seasonal: boolean }[] = [...(camp?.categories ?? []).map((c) => ({ c, seasonal: true })), ...categories.map((c) => ({ c, seasonal: false }))];
 ---
-<Base title={`Comenzi de Crăciun ${config.year}`} description={`Masa de Crăciun gătită de Bucătarul copiilor: pachete pentru toată familia și preparate la bucată. Comenzi până pe ${deadlineText}.`}>
+<Base title={title} description={description}>
   <section class="xh">
     <div class="wrap xh__in">
-      <p class="xh__eyebrow">Comenzi de Crăciun · {config.year}</p>
-      <h1>Masa de Crăciun, gătită de noi</h1>
-      <p class="lead">Voi vă bucurați de sărbători cu cei dragi, noi gătim. Alegeți un pachet pentru toată familia sau preparate la bucată, trimiteți comanda, iar Marius vă sună să o confirme.</p>
-      {open ? (
-        <>
+      {camp && (
+        <div class="xh__camp" data-campaign={camp.deadline} data-campaign-name={camp.eyebrow}>
+          <p class="xh__eyebrow">{camp.eyebrow}</p>
+          <h1>{camp.title}</h1>
+          <p class="lead">{camp.lead}</p>
+          {open && (
+            <>
+              <ul class="xh__facts">
+                <li><b>Comenzi</b> până pe {deadlineText}</li>
+                <li><b>Ridicare</b> {camp.slots.join(' sau ')}, din {shop.pickupAddress}</li>
+                <li><b>Plata</b> la ridicare, fără plată online</li>
+              </ul>
+              <div class="xh__count" data-countdown aria-live="off">
+                <p class="xh__countlabel">Timp rămas pentru comenzi</p>
+                <div class="xh__clock"><span data-u="d">–</span><small>zile</small><span data-u="h">–</span><small>ore</small><span data-u="m">–</span><small>minute</small></div>
+              </div>
+              <a href={allPacks.length ? '#pachete' : '#la-bucata'} class="btn-x">Vezi oferta</a>
+            </>
+          )}
+        </div>
+      )}
+      <div class="xh__reg" data-regular hidden={!!camp}>
+        <p class="xh__eyebrow">Comandă online</p>
+        <h1 data-reg-h1>Mâncare gătită de noi, pentru acasă sau pentru birou</h1>
+        <p class="lead">Platouri, ciorbe, preparate principale și garnituri, gătite în aceeași zi. Alegeți ce vă trebuie, trimiteți comanda, iar Marius vă sună să o confirme.</p>
+        {open && (
           <ul class="xh__facts">
-            <li><b>Comenzi</b> până pe {deadlineText}</li>
-            <li><b>Ridicare</b> {config.slots.join(' sau ')}, din {config.pickupAddress}</li>
+            <li><b>Comenzi</b> cu cel puțin {shop.leadDays} zile înainte</li>
+            <li><b>Ridicare</b> din {shop.pickupAddress}, {shop.hours}, sau livrare</li>
             <li><b>Plata</b> la ridicare, fără plată online</li>
           </ul>
-          <div class="xh__count" data-countdown={config.deadline} aria-live="off">
-            <p class="xh__countlabel">Timp rămas pentru comenzi</p>
-            <div class="xh__clock"><span data-u="d">–</span><small>zile</small><span data-u="h">–</span><small>ore</small><span data-u="m">–</span><small>minute</small></div>
-          </div>
-          <a href="#pachete" class="btn-x">Vezi pachetele</a>
-        </>
-      ) : (
+        )}
+      </div>
+      {!open && (
         <div class="xh__soon">
-          <p class="xh__soonh">Comenzile se deschid în curând.</p>
-          <p>Până atunci, sunați-ne la <a href={site.phoneHref} class="tabular">{site.phone}</a> și vă spunem ce pregătim anul acesta.</p>
+          <p class="xh__soonh">Comenzile online se deschid în curând.</p>
+          <p>Până atunci, sunați-ne la <a href={site.phoneHref} class="tabular">{site.phone}</a>.</p>
         </div>
       )}
     </div>
   </section>
 
   {open && (
-    <div data-shop data-deadline={config.deadline} data-min={config.minOrder}>
+    <div data-shop data-min={shop.minOrder} data-lead={shop.leadDays}>
       {example && isDraft && (
         <div class="wrap"><p class="xwarn"><b>Doar pe preview:</b> produsele, gramajele, prețurile și datele de mai jos sunt EXEMPLE, ca să vedeți cum arată pagina. Le înlocuim cu cele de la Marius; până atunci pagina nu apare pe site-ul public.</p></div>
       )}
 
-      <section class="section" id="pachete" aria-labelledby="pachete-h">
-        <div class="wrap">
-          <div class="section-head">
-            <h2 id="pachete-h">Pachetele de Crăciun</h2>
-            <p>Tot ce vă trebuie pentru masa de sărbători, într-o singură comandă.</p>
-          </div>
-          <div class="packs">
-            {packs.map((p) => (
-              <article class="pack" data-item={p.id} data-name={`Pachet ${p.name}`} data-price={p.price}>
-                <p class="pack__tag">{p.tagline}</p>
-                <h3>{p.name}</h3>
-                <div class="pack__meta"><span><b>{p.persons}</b> persoane</span><span><b>{p.weight}</b> în total</span></div>
-                <details class="pack__list">
-                  <summary>Ce conține pachetul</summary>
-                  <ul>{p.contents.map((c) => <li>{c}</li>)}</ul>
-                </details>
-                {p.choice && (
-                  <label class="pack__choice">
-                    <span>{p.choice.label}</span>
-                    <select data-choice>{p.choice.options.map((o) => <option>{o}</option>)}</select>
-                  </label>
-                )}
-                <div class="pack__foot">
-                  <p class="price">{lei(p.price)}</p>
-                  <div class="qty" data-qty>
-                    <button type="button" data-dec aria-label={`Scoate un pachet ${p.name}`}>−</button>
-                    <output data-n aria-live="polite">0</output>
-                    <button type="button" data-inc aria-label={`Adaugă un pachet ${p.name}`}>+</button>
+      {allPacks.length > 0 && (
+        <section class="section" id="pachete" aria-labelledby="pachete-h" data-seasonal-block={allPacks.every((x) => x.seasonal) ? '' : undefined}>
+          <div class="wrap">
+            <div class="section-head">
+              <h2 id="pachete-h">{camp ? 'Pachetele de Crăciun' : 'Pachete'}</h2>
+              <p>Tot ce vă trebuie pentru masa de sărbători, într-o singură comandă.</p>
+            </div>
+            <div class="packs">
+              {allPacks.map(({ p, seasonal }) => (
+                <article class="pack" data-item={p.id} data-name={`Pachet ${p.name}`} data-price={p.price} data-seasonal={seasonal ? '' : undefined}>
+                  <p class="pack__tag">{p.tagline}</p>
+                  <h3>{p.name}</h3>
+                  <div class="pack__meta"><span><b>{p.persons}</b> persoane</span><span><b>{p.weight}</b> în total</span></div>
+                  <details class="pack__list">
+                    <summary>Ce conține pachetul</summary>
+                    <ul>{p.contents.map((c) => <li>{c}</li>)}</ul>
+                  </details>
+                  {p.choice && (
+                    <label class="pack__choice">
+                      <span>{p.choice.label}</span>
+                      <select data-choice>{p.choice.options.map((o) => <option>{o}</option>)}</select>
+                    </label>
+                  )}
+                  <div class="pack__foot">
+                    <p class="price">{lei(p.price)}</p>
+                    <div class="qty" data-qty>
+                      <button type="button" data-dec aria-label={`Scoate un pachet ${p.name}`}>−</button>
+                      <output data-n aria-live="polite">0</output>
+                      <button type="button" data-inc aria-label={`Adaugă un pachet ${p.name}`}>+</button>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section class="section section--alt" id="la-bucata" aria-labelledby="buc-h">
         <div class="wrap">
           <div class="section-head">
             <h2 id="buc-h">Preparate la bucată</h2>
-            <p>Se comandă separat sau pe lângă oricare pachet.</p>
+            <p>{allPacks.length ? 'Se comandă separat sau pe lângă oricare pachet.' : 'Adăugați în coș ce vă trebuie.'}</p>
           </div>
           <nav class="cats" aria-label="Categorii">
-            {categories.map((c) => <a href={`#cat-${c.id}`}>{c.name}</a>)}
+            {allCats.map(({ c, seasonal }) => <a href={`#cat-${c.id}`} data-seasonal={seasonal ? '' : undefined}>{c.name}</a>)}
           </nav>
-          {categories.map((c) => (
-            <div class="cat" id={`cat-${c.id}`}>
-              <h3>{c.name}</h3>
+          {allCats.map(({ c, seasonal }) => (
+            <div class="cat" id={`cat-${c.id}`} data-seasonal={seasonal ? '' : undefined}>
+              <h3>{c.name}{seasonal && <span class="camp-tag">doar de sărbători</span>}</h3>
               <ul class="items">
                 {c.items.map((it) => (
                   <li class="item" data-item={it.id} data-name={it.name} data-unit={it.qty} data-price={it.price}>
@@ -117,25 +143,33 @@ const deadlineText = deadline.toLocaleString('ro-RO', { day: 'numeric', month: '
         <div class="wrap checkout">
           <div class="cart">
             <h2 id="comanda-h">Comanda voastră</h2>
-            <p class="cart__empty" data-empty>Coșul e gol. Adăugați un pachet sau preparate la bucată.</p>
+            <p class="cart__empty" data-empty>Coșul e gol. Adăugați produse din listă.</p>
             <ul class="cart__lines" data-lines></ul>
             <p class="cart__total" data-totalrow hidden>Total estimat <b data-total>0 lei</b></p>
-            <p class="small muted">{config.delivery} {config.payment}</p>
+            <p class="small muted">{shop.delivery} {shop.payment}</p>
           </div>
 
           <form class="xform" action="/trimite-oferta.php" method="POST" novalidate data-order>
             <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <input type="hidden" name="tip_cerere" value="craciun" />
+            <input type="hidden" name="tip_cerere" value="comanda" />
+            <input type="hidden" name="campanie" data-f-campanie />
             <input type="hidden" name="comanda" data-f-comanda />
             <input type="hidden" name="total" data-f-total />
             <div class="xform__grid">
               <div class="f"><label for="x-nume">Numele vostru</label><input id="x-nume" name="nume" autocomplete="name" required /></div>
               <div class="f"><label for="x-tel">Telefon</label><input id="x-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 +().\-]{9,}" /></div>
               <div class="f f--wide"><label for="x-email">Email <span class="opt">(opțional)</span></label><input id="x-email" name="email" type="email" autocomplete="email" /></div>
-              <fieldset class="f f--wide">
-                <legend>Când vă trebuie?</legend>
-                <div class="pills">{config.slots.map((sl, i) => <label class="pill"><input type="radio" name="data_ridicare" value={sl} checked={i === 0} /><span>{sl}</span></label>)}</div>
-              </fieldset>
+              {camp && (
+                <fieldset class="f f--wide" data-slots>
+                  <legend>Când vă trebuie?</legend>
+                  <div class="pills">{camp.slots.map((sl, i) => <label class="pill"><input type="radio" name="data_ridicare" value={sl} checked={i === 0} /><span>{sl}</span></label>)}</div>
+                </fieldset>
+              )}
+              <div class="f f--wide" data-date hidden={!!camp}>
+                <label for="x-data">Ziua în care vă trebuie</label>
+                <input id="x-data" name="data_ridicare" type="date" required disabled={!!camp} data-date-input />
+                <p class="small muted">Cu cel puțin {shop.leadDays} zile înainte. Ora o stabilim la confirmare.</p>
+              </div>
               <fieldset class="f f--wide">
                 <legend>Ridicare sau livrare?</legend>
                 <div class="pills">
@@ -144,7 +178,7 @@ const deadlineText = deadline.toLocaleString('ro-RO', { day: 'numeric', month: '
                 </div>
               </fieldset>
               <div class="f f--wide" data-addr hidden><label for="x-adr">Adresa de livrare</label><input id="x-adr" name="adresa" autocomplete="street-address" disabled required /></div>
-              <div class="f f--wide"><label for="x-msg">Mențiuni <span class="opt">(opțional)</span></label><textarea id="x-msg" name="mesaj" rows="3" placeholder="Alergii, date pentru factură pe firmă, altă oră..."></textarea></div>
+              <div class="f f--wide"><label for="x-msg">Mențiuni <span class="opt">(opțional)</span></label><textarea id="x-msg" name="mesaj" rows="3" placeholder="Alergii, date pentru factură pe firmă, ora preferată..."></textarea></div>
               <label class="check f--wide"><input type="checkbox" name="gdpr" value="acord" required /><span>Sunt de acord ca datele mele să fie folosite pentru a procesa comanda, conform <a href="/confidentialitate">politicii de confidențialitate</a>.</span></label>
             </div>
             <button type="submit" class="btn-x btn-x--full" data-submit>Trimite comanda</button>
@@ -154,10 +188,6 @@ const deadlineText = deadline.toLocaleString('ro-RO', { day: 'numeric', month: '
           <div class="xdone" data-done hidden tabindex="-1">
             <p class="xdone__h">Am primit comanda.</p>
             <p>Marius vă sună în cel mult o zi lucrătoare ca să o confirme. Dacă e urgent: <a href={site.phoneHref} class="tabular">{site.phone}</a>.</p>
-          </div>
-          <div class="xclosed" data-closed hidden>
-            <p class="xdone__h">Comenzile s-au închis.</p>
-            <p>Sunați-ne la <a href={site.phoneHref} class="tabular">{site.phone}</a> și vedem dacă mai putem ajuta.</p>
           </div>
         </div>
       </section>
@@ -178,7 +208,9 @@ const deadlineText = deadline.toLocaleString('ro-RO', { day: 'numeric', month: '
 
 <style>
   .xh { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--s-7); background: var(--patrunjel); color: var(--on-green-muted); }
-  .xh__in { display: grid; gap: var(--s-5); justify-items: start; }
+  .xh__in, .xh__camp, .xh__reg { display: grid; gap: var(--s-5); justify-items: start; }
+  .xh__reg[hidden] { display: none; }
+  .camp-tag { margin-left: 10px; font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: var(--r-pill); background: var(--rosie); color: #fff; vertical-align: middle; }
   .xh h1 { color: var(--on-green); font-size: var(--step-5); max-width: 16ch; }
   .xh .lead { color: var(--on-green-muted); max-width: 52ch; }
   .xh__eyebrow { font-weight: 700; font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--galbenus); }
@@ -239,7 +271,7 @@ const deadlineText = deadline.toLocaleString('ro-RO', { day: 'numeric', month: '
   .cart__lines small { display: block; color: var(--ink-muted); }
   .cart__total { display: flex; justify-content: space-between; font-size: var(--step-1); color: var(--ink-head); }
   .cart__total b { font-family: var(--font-display); font-weight: 400; font-size: var(--step-2); }
-  .xform, .xdone, .xclosed { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-board); padding: clamp(1.25rem, 1rem + 2vw, 2.5rem); box-shadow: var(--shadow-2); }
+  .xform, .xdone { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-board); padding: clamp(1.25rem, 1rem + 2vw, 2.5rem); box-shadow: var(--shadow-2); }
   .xform__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
   .f { display: grid; gap: 6px; border: 0; padding: 0; min-width: 0; }
   .f--wide { grid-column: 1 / -1; }
@@ -257,7 +289,7 @@ const deadlineText = deadline.toLocaleString('ro-RO', { day: 'numeric', month: '
   .check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
   .check input { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--patrunjel); }
   .xform__status { margin-top: var(--s-3); font-weight: 500; color: var(--error); }
-  .xdone, .xclosed { display: grid; gap: var(--s-3); }
+  .xdone { display: grid; gap: var(--s-3); }
   .xdone__h { font-family: var(--font-display); font-size: var(--step-3); color: var(--ink-head); }
   .is-sent .xform { display: none; }
 
@@ -272,7 +304,7 @@ const deadlineText = deadline.toLocaleString('ro-RO', { day: 'numeric', month: '
   .cartbar:hover { color: var(--on-green); }
   .cartbar b { font-family: var(--font-display); font-weight: 400; font-size: var(--step-1); }
   .cartbar__go { margin-left: auto; font-weight: 700; color: var(--galbenus); }
-  @media (max-width: 1080px) { .cartbar { bottom: calc(80px + env(safe-area-inset-bottom)); } }
+  @media (max-width: 1200px) { .cartbar { bottom: calc(80px + env(safe-area-inset-bottom)); } }
 
   @media (max-width: 900px) {
     .packs, .checkout { grid-template-columns: 1fr; }
@@ -291,8 +323,8 @@ const deadlineText = deadline.toLocaleString('ro-RO', { day: 'numeric', month: '
     if (!shop || shop.dataset.ready) return;
     shop.dataset.ready = '1';
     const lei = (n: number) => `${n.toLocaleString('ro-RO')} lei`;
-    const KEY = 'bc-craciun-cos';
-    const entries = [...shop.querySelectorAll<HTMLElement>('[data-item]')];
+    const KEY = 'bc-comanda-cos';
+    const entries: HTMLElement[] = [...shop.querySelectorAll<HTMLElement>('[data-item]')];
     const counts: Record<string, number> = {};
     try { Object.assign(counts, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* storage blocked: cart lives in memory */ }
 
@@ -359,19 +391,35 @@ const deadlineText = deadline.toLocaleString('ro-RO', { day: 'numeric', month: '
       addr.hidden = !on; addrIn.disabled = !on;
     }));
 
-    // Deadline: countdown in the hero, everything closes by itself after it
-    const deadline = new Date(shop.dataset.deadline!).getTime();
-    const clock = document.querySelector<HTMLElement>('[data-countdown]');
-    const close = () => {
-      shop.classList.add('is-closed');
-      form.hidden = true;
-      shop.querySelector<HTMLElement>('[data-closed]')!.hidden = false;
-      shop.querySelectorAll<HTMLButtonElement>('[data-qty] button').forEach((b) => { b.disabled = true; });
-      bar.hidden = true;
+    // Campaign: countdown while it runs; at the deadline the page turns into the regular shop by itself
+    const campEl = document.querySelector<HTMLElement>('[data-campaign]');
+    const deadline = campEl ? new Date(campEl.dataset.campaign!).getTime() : 0;
+    const dateBox = form.querySelector<HTMLElement>('[data-date]')!;
+    const dateIn = form.querySelector<HTMLInputElement>('[data-date-input]')!;
+    const min = new Date(); min.setDate(min.getDate() + Number(shop.dataset.lead || 0));
+    dateIn.min = `${min.getFullYear()}-${String(min.getMonth() + 1).padStart(2, '0')}-${String(min.getDate()).padStart(2, '0')}`;
+    let campaignLive = !!campEl;
+    const endCampaign = () => {
+      campaignLive = false;
+      campEl?.remove();
+      document.querySelector<HTMLElement>('[data-regular]')!.hidden = false;
+      shop.querySelectorAll<HTMLElement>('[data-seasonal]').forEach((el) => {
+        if (el.dataset.item) delete counts[el.dataset.item];
+        el.querySelectorAll<HTMLElement>('[data-item]').forEach((it) => { delete counts[it.dataset.item!]; });
+        el.remove();
+      });
+      shop.querySelectorAll<HTMLElement>('[data-seasonal-block]').forEach((el) => el.remove());
+      entries.splice(0, entries.length, ...shop.querySelectorAll<HTMLElement>('[data-item]'));
+      const slots = form.querySelector<HTMLElement>('[data-slots]');
+      if (slots) { slots.hidden = true; slots.querySelectorAll('input').forEach((i) => { i.disabled = true; }); }
+      dateBox.hidden = false; dateIn.disabled = false;
+      render();
     };
     const tick = () => {
+      if (!campEl) return false;
       const left = deadline - Date.now();
-      if (left <= 0) { if (clock) clock.hidden = true; close(); return false; }
+      if (left <= 0) { endCampaign(); return false; }
+      const clock = campEl.querySelector<HTMLElement>('[data-countdown]');
       if (clock) {
         const set = (u: string, v: number) => { clock.querySelector(`[data-u="${u}"]`)!.textContent = String(v).padStart(2, '0'); };
         set('d', Math.floor(left / 864e5)); set('h', Math.floor(left / 36e5) % 24); set('m', Math.floor(left / 6e4) % 60);
@@ -384,17 +432,18 @@ const deadlineText = deadline.toLocaleString('ro-RO', { day: 'numeric', month: '
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const ls = lines();
-      if (!ls.length) { status.textContent = 'Coșul e gol. Adăugați un pachet sau preparate la bucată.'; return; }
+      if (!ls.length) { status.textContent = 'Coșul e gol. Adăugați produse din listă.'; return; }
       const min = Number(shop.dataset.min || 0);
       const total = ls.reduce((a, l) => a + l.sum, 0);
       if (min && total < min) { status.textContent = `Comanda minimă este de ${lei(min)}.`; return; }
       const req = [...form.querySelectorAll<HTMLInputElement>('input[required]:not(:disabled)')];
       req.forEach((i) => i.closest('.f')?.classList.toggle('is-invalid', !i.checkValidity()));
       const bad = req.find((i) => !i.checkValidity());
-      if (bad) { status.textContent = bad.type === 'checkbox' ? 'Bifați acordul pentru prelucrarea datelor.' : 'Completați numele, un telefon valid și, la livrare, adresa.'; bad.focus(); return; }
+      if (bad) { status.textContent = bad.type === 'checkbox' ? 'Bifați acordul pentru prelucrarea datelor.' : bad === dateIn ? `Alegeți o zi, cu cel puțin ${shop.dataset.lead} zile de acum.` : 'Completați numele, un telefon valid și, la livrare, adresa.'; bad.focus(); return; }
       if (location.protocol === 'file:') { status.textContent = 'Comanda se trimite doar de pe site-ul online.'; return; }
       form.querySelector<HTMLInputElement>('[data-f-comanda]')!.value = ls.map((l) => `${l.n} × ${l.name}${l.note ? ', ' + l.note : ''} = ${lei(l.sum)}`).join('\n');
       form.querySelector<HTMLInputElement>('[data-f-total]')!.value = lei(total);
+      form.querySelector<HTMLInputElement>('[data-f-campanie]')!.value = campaignLive ? campEl!.dataset.campaignName! : '';
       const data = new FormData(form);
       data.set('elapsed', String(Date.now() - openedAt));
       const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;

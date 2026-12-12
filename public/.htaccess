@@ -14,6 +14,7 @@ RewriteRule ^(landing|feed|comments|wp-admin|wp-login\.php|xmlrpc\.php)(/.*)?$ /
 # Pages merged in the Dec 2026 restructure
 RewriteRule ^meniu(\.html)?/?$ /catering-gradinite#meniu [R=301,NE,L]
 RewriteRule ^evenimente(\.html)?/?$ /evenimente-sportive [R=301,L]
+RewriteRule ^comenzi-craciun(\.html)?/?$ /comenzi [R=301,L]
 
 # /pagina.html -> /pagina (clean URLs)
 RewriteRule ^index\.html$ / [R=301,L]

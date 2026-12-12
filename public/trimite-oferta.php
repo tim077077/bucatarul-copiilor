@@ -46,7 +46,8 @@ $kinds = [
   'birou'  => 'meniul zilei (birou)',
   'privat' => 'eveniment privat / corporate',
   'sport'  => 'eveniment sportiv',
-  'craciun' => 'COMANDĂ de Crăciun',
+  'comanda' => 'COMANDĂ online',
+  'craciun' => 'COMANDĂ online',
 ];
 $labels = [
   'nume' => 'Nume', 'institutia' => 'Instituția', 'tip' => 'Tip unitate', 'nr_copii' => 'Număr copii', 'meniu' => 'Meniu dorit',
@@ -54,7 +55,7 @@ $labels = [
   'eveniment' => 'Eveniment', 'data_eveniment' => 'Data evenimentului', 'nr_persoane' => 'Număr persoane', 'format' => 'Format',
   'localitatea' => 'Localitatea / locul', 'judet' => 'Județul', 'varste' => 'Vârste', 'data_start' => 'Data de început',
   'alergii' => 'Alergii / fără carne', 'telefon' => 'Telefon', 'email' => 'Email',
-  'comanda' => 'Comanda', 'total' => 'Total estimat', 'data_ridicare' => 'Ziua și ora', 'livrare' => 'Ridicare / livrare', 'adresa' => 'Adresa de livrare',
+  'campanie' => 'Promoție', 'comanda' => 'Comanda', 'total' => 'Total estimat', 'data_ridicare' => 'Ziua și ora', 'livrare' => 'Ridicare / livrare', 'adresa' => 'Adresa de livrare',
   'mesaj' => 'Mesaj / mențiuni',
 ];
 $d = [];
@@ -67,11 +68,12 @@ $email = filter_var($d['email'], FILTER_VALIDATE_EMAIL) ? $d['email'] : '';
 // Email
 $kind = (string)($_POST['tip_cerere'] ?? '');
 if (!isset($kinds[$kind])) $kind = $d['eveniment'] !== '' ? 'privat' : 'copii';
-if ($kind === 'craciun' && $d['comanda'] === '') answer(false, 'Coșul e gol. Adăugați produse și încercați din nou.', 400);
+if ($kind === 'craciun') $kind = 'comanda';
+if ($kind === 'comanda' && $d['comanda'] === '') answer(false, 'Coșul e gol. Adăugați produse și încercați din nou.', 400);
 $subject = 'Cerere ofertă ' . $kinds[$kind] . ' – ' . one_line($d['institutia'] ?: ($d['firma'] ?: $d['nume']));
 $body = "Cerere nouă de pe " . SITE . " (" . date('d.m.Y H:i') . ")\nTip: " . $kinds[$kind] . "\n\n";
 foreach ($labels as $k => $label) if ($d[$k] !== '') $body .= $label . ':' . str_repeat(' ', max(1, 22 - mb_strlen($label . ':'))) . (in_array($k, ['mesaj', 'comanda'], true) ? "\n" : '') . $d[$k] . "\n";
-if ($kind === 'craciun') $body .= "\nComanda NU e plătită. Sunați clientul să confirme comanda, ora și plata.\n";
+if ($kind === 'comanda') $body .= "\nComanda NU e plătită. Sunați clientul să confirme comanda, ora și plata.\n";
 $body .= "\nAcord prelucrare date: da\n";
 if ($email === '') $body .= "\n(Nu a lăsat email: răspundeți la telefon.)\n";
 

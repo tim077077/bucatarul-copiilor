@@ -36,6 +36,13 @@ npm run build && npm run preview
   `public/poze-galerii/...`; albums appear automatically (`src/data/galleries.ts`). The live site shows the
   "Galerii foto" card only once a category has albums.
 
+## Online orders (/comenzi)
+- Catalog, packages and the current promotion live in `src/data/comenzi.ts`. Orders go by email to Marius
+  (same PHP handler, kind `comanda`); no online payment, he confirms by phone.
+- `example = true` keeps the page on "orders open soon" on the live site until real products and prices are in.
+- `campaign` (now Christmas 2026) puts a promotion on top until its deadline; after it the page switches to
+  the regular shop in the browser by itself. Next promotion: copy the block, change texts, dates, products.
+
 ## Before launch
 
 1. **Form:** handled by `public/trimite-oferta.php` on the cPanel host: emails marius@bucatarulcopiilor.ro and keeps a copy in `~/oferte-site.log` (outside public_html). Send a test request after every upload. In cPanel, *Email Deliverability* should show SPF/DKIM as valid.
