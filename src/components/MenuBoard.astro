@@ -16,9 +16,12 @@ const {
   title = 'Meniul săptămânii', note = 'Meniul se repetă în ciclu de 4 săptămâni. Gramajele sunt pe porție.', mainRow = 1,
 } = Astro.props;
 const { shotId } = kids;
+const hasVeg = cycle.some((w) => w.days.some((d) => d.veg));
+const showPlate = Object.keys(photos).length > 0;
+const variants = hasVeg ? (['std', 'veg'] as const) : (['std'] as const);
 const days = cycle[0].days;
 ---
-<div class:list={['board', `board--${size}`]} data-board id={id} data-cycle-start={cycleStart ?? undefined}>
+<div class:list={['board', `board--${size}`, { 'board--noplate': !showPlate }]} data-board id={id} data-cycle-start={cycleStart ?? undefined}>
   <div class="board__head">
     <p class="board__title">{title}</p>
     <div class="board__weeks" role="group" aria-label="Săptămâna din ciclul de 4">
@@ -30,6 +33,12 @@ const days = cycle[0].days;
         </button>
       ))}
     </div>
+    {hasVeg && (
+      <div class="board__variants" role="group" aria-label="Varianta meniului">
+        <button type="button" class="board__variant" data-variant="std" aria-pressed="true">Standard</button>
+        <button type="button" class="board__variant" data-variant="veg" aria-pressed="false">Vegetarian</button>
+      </div>
+    )}
     <div class="board__tabs" role="tablist" aria-label="Ziua săptămânii">
       {days.map((d, i) => (
         <button role="tab" type="button" class="board__tab" id={`${id}-tab-${d.id}`}
@@ -44,28 +53,36 @@ const days = cycle[0].days;
   <div class="board__body">
     {days.map((d, i) => (
       <div role="tabpanel" class="board__panel" id={`${id}-panel-${d.id}`} aria-labelledby={`${id}-tab-${d.id}`} hidden={i !== 0} data-panel={i}>
-        {cycle.map((wk, w) => (
-          <dl class="board__rows" data-week={w} hidden={w !== 0}>
+        {cycle.map((wk, w) => variants.map((v) => (
+          <dl class="board__rows" data-week={w} data-variant={v} hidden={w !== 0 || v !== 'std'}>
             {meals.map((m, j) => (
               <div class:list={['board__row', { 'board__row--main': j === mainRow }]} style={`--i:${j}`}>
                 <dt>{m}</dt>
-                <dd>{wk.days[i].items[j]}</dd>
+                <dd>
+                  {(v === 'veg' ? wk.days[i].veg ?? wk.days[i].items : wk.days[i].items)[j]}
+                  {wk.days[i].tags?.[j]?.length ? (
+                    <ul class="board__tags" aria-label="Alergeni și note">
+                      {wk.days[i].tags![j].map((t) => <li class:list={{ 'is-pork': t === 'Conține porc' }}>{t}</li>)}
+                    </ul>
+                  ) : null}
+                </dd>
               </div>
             ))}
           </dl>
-        ))}
+        )))}
       </div>
     ))}
-    <div class="board__plate" aria-live="polite">
+    {showPlate && <div class="board__plate" aria-live="polite">
       <span class="board__blob" aria-hidden="true"></span>
       {cycle.map((wk, w) => wk.days.map((d, i) => (
         <div class="board__plateimg" data-plate={`${w}-${i}`} hidden={w !== 0 || i !== 0}>
           <Photo shot={shotId(w, i)} src={photos[shotId(w, i)]} brief={`Farfuria de prânz, săptămâna ${w + 1}, ${d.name.toLowerCase()}: ${d.plate}. Fotografiată de sus.`} ratio="1 / 1" round eager={w === 0 && i === 0} />
         </div>
       )))}
-    </div>
+    </div>}
   </div>
   <p class="board__note">{note}</p>
+  {hasVeg && <p class="board__note board__vegnote" hidden data-vegnote>{kids.vegNote}</p>}
 </div>
 
 <style>
@@ -134,13 +151,26 @@ const days = cycle[0].days;
   @keyframes blob-in { from { transform: scale(0.6); opacity: 0; } }
 
   .board--full .board__body { grid-template-columns: 1fr 38%; }
+  .board--noplate .board__body, .board--noplate.board--full .board__body { grid-template-columns: 1fr; }
+  .board--noplate .board__row { grid-template-columns: 8rem 1fr; }
+  .board__variants { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-pill); border: 2px solid var(--patrunjel-100); }
+  .board__variant { min-height: 36px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--patrunjel); font-weight: 700; font-size: 0.875rem; }
+  .board__variant[aria-pressed='true'] { background: var(--patrunjel); color: var(--on-green); }
+  .board__tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; font-family: var(--font-body); }
+  .board__tags li { font-size: 0.75rem; font-weight: 700; line-height: 1; padding: 4px 8px; border-radius: var(--r-pill); background: var(--menta); color: var(--patrunjel-900); }
+  .board__tags li.is-pork { background: var(--galbenus-100); }
+  .board__vegnote { margin-top: var(--s-2); }
+  /* the lunch photos show the standard dish: no photo for the vegetarian version */
+  .board.is-veg .board__plate { display: none; }
+  .board.is-veg .board__body { grid-template-columns: 1fr; }
 
   .board__body > * { min-width: 0; }
   @media (max-width: 640px) {
     .board__body, .board--full .board__body { grid-template-columns: 1fr; }
     .board__plate { order: -1; width: min(44%, 170px); margin: 0 auto var(--s-2); }
     .board__plate :global(.photo__tag) { display: none; }
-    .board__row { grid-template-columns: 5.5rem 1fr; }
+    .board__row, .board--noplate .board__row { grid-template-columns: 5.5rem 1fr; }
+    .board__head { gap: var(--s-3); }
     .board__head { justify-content: center; row-gap: var(--s-3); }
     .board__title { width: 100%; text-align: center; }
     .board__tabs { margin-top: var(--s-2); }
@@ -159,6 +189,9 @@ const days = cycle[0].days;
       const weeks = [...board.querySelectorAll<HTMLButtonElement>('.board__week')];
       const panels = [...board.querySelectorAll<HTMLElement>('[data-panel]')];
       const plates = [...board.querySelectorAll<HTMLElement>('[data-plate]')];
+      const variantBtns = [...board.querySelectorAll<HTMLButtonElement>('.board__variant')];
+      const vegNote = board.querySelector<HTMLElement>('[data-vegnote]');
+      let variant = 'std';
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       let week = 0, day = 0, nowWeek = -1, nowDay = -1;
 
@@ -170,13 +203,16 @@ const days = cycle[0].days;
         });
         panels.forEach((p, j) => {
           p.hidden = j !== day; p.classList.remove('is-in');
-          p.querySelectorAll<HTMLElement>('[data-week]').forEach((dl) => { dl.hidden = Number(dl.dataset.week) !== week; });
+          p.querySelectorAll<HTMLElement>('dl[data-week]').forEach((dl) => { dl.hidden = Number(dl.dataset.week) !== week || dl.dataset.variant !== variant; });
         });
         plates.forEach((p) => { p.hidden = p.dataset.plate !== `${week}-${day}`; p.classList.remove('is-in'); });
+        variantBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.variant === variant)));
+        if (vegNote) vegNote.hidden = variant !== 'veg';
+        board.classList.toggle('is-veg', variant === 'veg');
         if (animate && !reduce) {
           void board.offsetWidth;
           panels[day].classList.add('is-in');
-          board.querySelector(`[data-plate="${week}-${day}"]`)!.classList.add('is-in');
+          board.querySelector(`[data-plate="${week}-${day}"]`)?.classList.add('is-in');
         }
         if (focus) tabs[day].focus();
       };
@@ -200,6 +236,7 @@ const days = cycle[0].days;
       render(false);
 
       weeks.forEach((b, w) => b.addEventListener('click', () => { week = w; render(true); }));
+      variantBtns.forEach((b) => b.addEventListener('click', () => { variant = b.dataset.variant!; render(true); }));
       tabs.forEach((t, i) => {
         t.addEventListener('click', () => { day = i; render(true); });
         t.addEventListener('keydown', (e) => {

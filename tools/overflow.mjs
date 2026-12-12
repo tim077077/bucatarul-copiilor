@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 const srv = spawn('npx', ['astro', 'preview', '--port', '4330'], { stdio: 'ignore' });
 await new Promise((r) => setTimeout(r, 2500));
 const b = await chromium.launch();
-for (const path of ['/', '/catering-gradinite', '/meniul-zilei', '/evenimente-private', '/evenimente-sportive', '/galerii-private', '/galerie/private-seara-greceasca', '/despre', '/contact', '/confidentialitate']) {
+for (const path of ['/', '/catering-gradinite', '/meniul-zilei', '/evenimente-private', '/evenimente-sportive', '/galerii-private', '/comenzi-craciun', '/galerie/private-seara-greceasca', '/despre', '/contact', '/confidentialitate']) {
   for (const w of [390, 768, 1024]) {
     const p = await b.newPage({ viewport: { width: w, height: 844 } });
     await p.goto('http://localhost:4330' + path, { waitUntil: 'networkidle' });

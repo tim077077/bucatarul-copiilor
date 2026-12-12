@@ -29,9 +29,8 @@ const options = [
             : 'El alcătuiește meniuri pe 4 săptămâni, gândite special pentru copii.'}
           {' '}Meniurile sunt echilibrate și variate, au porții potrivite fiecărei vârste și sunt făcute din ingrediente proaspete, atent selecționate.</p>
         <p>Începem dimineața devreme. Totul se gătește în aceeași zi și pleacă imediat spre voi, ca mâncarea să ajungă caldă, la ora stabilită.
-          {isDraft
-            ? <Unconfirmed>Pentru copiii cu alergii sau care nu mănâncă carne pregătim variante adaptate, iar pentru fiecare preparat primiți lista de ingrediente și alergeni.</Unconfirmed>
-            : 'Pentru copiii cu alergii pregătim variante adaptate.'}</p>
+          Pentru copiii cu alergii sau care nu mănâncă carne pregătim variante adaptate: în fiecare zi există și o variantă vegetariană.
+          <Unconfirmed>Pentru fiecare preparat primiți lista de ingrediente și alergeni.</Unconfirmed></p>
       </div>
       <div class="opts">
         <h3 class="opts__h">Puteți alege între două variante</h3>
@@ -46,7 +45,7 @@ const options = [
     <div class="wrap">
       <div class="section-head">
         <h2 id="meniu-h">Meniul complet, pe 4 săptămâni</h2>
-        <p>Meniul se repetă în ciclu de 4 săptămâni. Alegeți săptămâna și ziua ca să vedeți ce mănâncă copiii.</p>
+        <p>Meniul se repetă în ciclu de 4 săptămâni. Alegeți săptămâna și ziua ca să vedeți ce mănâncă copiii, în varianta standard sau vegetariană.</p>
       </div>
       <MenuBoard id="full-board" size="full" />
     </div>

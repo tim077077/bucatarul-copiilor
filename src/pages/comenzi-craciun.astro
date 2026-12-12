@@ -1,0 +1,421 @@
+---
+// Christmas orders: packages + dishes by the piece, a cart, and an order form that emails Marius.
+// All content lives in src/data/craciun.ts. While its `example` flag is on, the live site shows only
+// "orders open soon"; the preview shows the example products with a warning.
+import Base from '../layouts/Base.astro';
+import { example, config, packs, categories, faqs } from '../data/craciun';
+import { site, isDraft } from '../data/site';
+const open = !example || isDraft;
+const lei = (n: number) => `${n.toLocaleString('ro-RO')} lei`;
+const deadline = new Date(config.deadline);
+const deadlineText = deadline.toLocaleString('ro-RO', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Bucharest' });
+---
+<Base title={`Comenzi de Crăciun ${config.year}`} description={`Masa de Crăciun gătită de Bucătarul copiilor: pachete pentru toată familia și preparate la bucată. Comenzi până pe ${deadlineText}.`}>
+  <section class="xh">
+    <div class="wrap xh__in">
+      <p class="xh__eyebrow">Comenzi de Crăciun · {config.year}</p>
+      <h1>Masa de Crăciun, gătită de noi</h1>
+      <p class="lead">Voi vă bucurați de sărbători cu cei dragi, noi gătim. Alegeți un pachet pentru toată familia sau preparate la bucată, trimiteți comanda, iar Marius vă sună să o confirme.</p>
+      {open ? (
+        <>
+          <ul class="xh__facts">
+            <li><b>Comenzi</b> până pe {deadlineText}</li>
+            <li><b>Ridicare</b> {config.slots.join(' sau ')}, din {config.pickupAddress}</li>
+            <li><b>Plata</b> la ridicare, fără plată online</li>
+          </ul>
+          <div class="xh__count" data-countdown={config.deadline} aria-live="off">
+            <p class="xh__countlabel">Timp rămas pentru comenzi</p>
+            <div class="xh__clock"><span data-u="d">–</span><small>zile</small><span data-u="h">–</span><small>ore</small><span data-u="m">–</span><small>minute</small></div>
+          </div>
+          <a href="#pachete" class="btn-x">Vezi pachetele</a>
+        </>
+      ) : (
+        <div class="xh__soon">
+          <p class="xh__soonh">Comenzile se deschid în curând.</p>
+          <p>Până atunci, sunați-ne la <a href={site.phoneHref} class="tabular">{site.phone}</a> și vă spunem ce pregătim anul acesta.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {open && (
+    <div data-shop data-deadline={config.deadline} data-min={config.minOrder}>
+      {example && isDraft && (
+        <div class="wrap"><p class="xwarn"><b>Doar pe preview:</b> produsele, gramajele, prețurile și datele de mai jos sunt EXEMPLE, ca să vedeți cum arată pagina. Le înlocuim cu cele de la Marius; până atunci pagina nu apare pe site-ul public.</p></div>
+      )}
+
+      <section class="section" id="pachete" aria-labelledby="pachete-h">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="pachete-h">Pachetele de Crăciun</h2>
+            <p>Tot ce vă trebuie pentru masa de sărbători, într-o singură comandă.</p>
+          </div>
+          <div class="packs">
+            {packs.map((p) => (
+              <article class="pack" data-item={p.id} data-name={`Pachet ${p.name}`} data-price={p.price}>
+                <p class="pack__tag">{p.tagline}</p>
+                <h3>{p.name}</h3>
+                <div class="pack__meta"><span><b>{p.persons}</b> persoane</span><span><b>{p.weight}</b> în total</span></div>
+                <details class="pack__list">
+                  <summary>Ce conține pachetul</summary>
+                  <ul>{p.contents.map((c) => <li>{c}</li>)}</ul>
+                </details>
+                {p.choice && (
+                  <label class="pack__choice">
+                    <span>{p.choice.label}</span>
+                    <select data-choice>{p.choice.options.map((o) => <option>{o}</option>)}</select>
+                  </label>
+                )}
+                <div class="pack__foot">
+                  <p class="price">{lei(p.price)}</p>
+                  <div class="qty" data-qty>
+                    <button type="button" data-dec aria-label={`Scoate un pachet ${p.name}`}>−</button>
+                    <output data-n aria-live="polite">0</output>
+                    <button type="button" data-inc aria-label={`Adaugă un pachet ${p.name}`}>+</button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="la-bucata" aria-labelledby="buc-h">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="buc-h">Preparate la bucată</h2>
+            <p>Se comandă separat sau pe lângă oricare pachet.</p>
+          </div>
+          <nav class="cats" aria-label="Categorii">
+            {categories.map((c) => <a href={`#cat-${c.id}`}>{c.name}</a>)}
+          </nav>
+          {categories.map((c) => (
+            <div class="cat" id={`cat-${c.id}`}>
+              <h3>{c.name}</h3>
+              <ul class="items">
+                {c.items.map((it) => (
+                  <li class="item" data-item={it.id} data-name={it.name} data-unit={it.qty} data-price={it.price}>
+                    <div class="item__text">
+                      <p class="item__name">{it.name}{it.veg && <span class="veg">vegetarian</span>}</p>
+                      <p class="item__qty">{it.qty}{it.desc && <> · {it.desc}</>}</p>
+                    </div>
+                    <p class="price">{lei(it.price)}</p>
+                    <div class="qty" data-qty>
+                      <button type="button" data-dec aria-label={`Scoate ${it.name}`}>−</button>
+                      <output data-n aria-live="polite">0</output>
+                      <button type="button" data-inc aria-label={`Adaugă ${it.name}`}>+</button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="section" id="comanda" aria-labelledby="comanda-h">
+        <div class="wrap checkout">
+          <div class="cart">
+            <h2 id="comanda-h">Comanda voastră</h2>
+            <p class="cart__empty" data-empty>Coșul e gol. Adăugați un pachet sau preparate la bucată.</p>
+            <ul class="cart__lines" data-lines></ul>
+            <p class="cart__total" data-totalrow hidden>Total estimat <b data-total>0 lei</b></p>
+            <p class="small muted">{config.delivery} {config.payment}</p>
+          </div>
+
+          <form class="xform" action="/trimite-oferta.php" method="POST" novalidate data-order>
+            <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input type="hidden" name="tip_cerere" value="craciun" />
+            <input type="hidden" name="comanda" data-f-comanda />
+            <input type="hidden" name="total" data-f-total />
+            <div class="xform__grid">
+              <div class="f"><label for="x-nume">Numele vostru</label><input id="x-nume" name="nume" autocomplete="name" required /></div>
+              <div class="f"><label for="x-tel">Telefon</label><input id="x-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 +().\-]{9,}" /></div>
+              <div class="f f--wide"><label for="x-email">Email <span class="opt">(opțional)</span></label><input id="x-email" name="email" type="email" autocomplete="email" /></div>
+              <fieldset class="f f--wide">
+                <legend>Când vă trebuie?</legend>
+                <div class="pills">{config.slots.map((sl, i) => <label class="pill"><input type="radio" name="data_ridicare" value={sl} checked={i === 0} /><span>{sl}</span></label>)}</div>
+              </fieldset>
+              <fieldset class="f f--wide">
+                <legend>Ridicare sau livrare?</legend>
+                <div class="pills">
+                  <label class="pill"><input type="radio" name="livrare" value="Ridic de la bucătărie" checked data-deliv="0" /><span>Ridic de la bucătărie</span></label>
+                  <label class="pill"><input type="radio" name="livrare" value="Livrare la domiciliu" data-deliv="1" /><span>Livrare la domiciliu</span></label>
+                </div>
+              </fieldset>
+              <div class="f f--wide" data-addr hidden><label for="x-adr">Adresa de livrare</label><input id="x-adr" name="adresa" autocomplete="street-address" disabled required /></div>
+              <div class="f f--wide"><label for="x-msg">Mențiuni <span class="opt">(opțional)</span></label><textarea id="x-msg" name="mesaj" rows="3" placeholder="Alergii, date pentru factură pe firmă, altă oră..."></textarea></div>
+              <label class="check f--wide"><input type="checkbox" name="gdpr" value="acord" required /><span>Sunt de acord ca datele mele să fie folosite pentru a procesa comanda, conform <a href="/confidentialitate">politicii de confidențialitate</a>.</span></label>
+            </div>
+            <button type="submit" class="btn-x btn-x--full" data-submit>Trimite comanda</button>
+            <p class="xform__status" role="status" aria-live="polite" data-status></p>
+            <p class="small muted">Comanda nu se plătește acum. Marius vă sună în cel mult o zi lucrătoare ca să o confirme.</p>
+          </form>
+          <div class="xdone" data-done hidden tabindex="-1">
+            <p class="xdone__h">Am primit comanda.</p>
+            <p>Marius vă sună în cel mult o zi lucrătoare ca să o confirme. Dacă e urgent: <a href={site.phoneHref} class="tabular">{site.phone}</a>.</p>
+          </div>
+          <div class="xclosed" data-closed hidden>
+            <p class="xdone__h">Comenzile s-au închis.</p>
+            <p>Sunați-ne la <a href={site.phoneHref} class="tabular">{site.phone}</a> și vedem dacă mai putem ajuta.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" aria-labelledby="xfaq-h">
+        <div class="wrap narrow">
+          <h2 id="xfaq-h" class="xfaq-title">Bine de știut</h2>
+          <div class="xfaq">
+            {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          </div>
+        </div>
+      </section>
+
+      <a href="#comanda" class="cartbar" data-cartbar hidden><span data-cartcount>0 produse</span><b data-carttotal>0 lei</b><span class="cartbar__go">Finalizează →</span></a>
+    </div>
+  )}
+</Base>
+
+<style>
+  .xh { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--s-7); background: var(--patrunjel); color: var(--on-green-muted); }
+  .xh__in { display: grid; gap: var(--s-5); justify-items: start; }
+  .xh h1 { color: var(--on-green); font-size: var(--step-5); max-width: 16ch; }
+  .xh .lead { color: var(--on-green-muted); max-width: 52ch; }
+  .xh__eyebrow { font-weight: 700; font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--galbenus); }
+  .xh__facts { list-style: none; padding: 0; display: grid; gap: var(--s-2); }
+  .xh__facts b { color: var(--on-green); }
+  .xh__count { background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 249 238 / 0.15); border-radius: var(--r-card); padding: var(--s-4) var(--s-5); }
+  .xh__countlabel { font-size: var(--step--1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--s-2); }
+  .xh__clock { display: flex; align-items: baseline; gap: 6px 10px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+  .xh__clock span { font-family: var(--font-display); font-size: var(--step-3); color: var(--on-green); }
+  .xh__clock small { margin-right: var(--s-3); }
+  .xh__soon { display: grid; gap: var(--s-2); }
+  .xh__soonh { font-family: var(--font-display); font-size: var(--step-2); color: var(--on-green); }
+  .xh__soon a { color: var(--on-green); font-weight: 700; }
+  .btn-x { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0.8rem 1.6rem; border-radius: var(--r-pill); background: var(--rosie); color: #fff; font-weight: 700; text-decoration: none; border: 0; font-size: 1rem; cursor: pointer; }
+  .btn-x:hover { background: var(--rosie-700); color: #fff; }
+  .btn-x--full { width: 100%; margin-top: var(--s-5); }
+  .btn-x[disabled] { opacity: 0.6; pointer-events: none; }
+
+  .xwarn { margin-top: var(--s-6); background: var(--galbenus-100); color: var(--patrunjel-900); border-radius: var(--r-card); padding: var(--s-4) var(--s-5); }
+
+  .packs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); }
+  .pack { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-board); padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); box-shadow: var(--shadow-1); display: grid; gap: var(--s-4); align-content: start; }
+  .pack__tag { color: var(--rosie); font-weight: 700; font-size: var(--step--1); }
+  .pack h3 { font-size: var(--step-3); }
+  .pack__meta { display: flex; gap: var(--s-5); flex-wrap: wrap; color: var(--ink-muted); }
+  .pack__meta b { color: var(--ink-head); font-size: var(--step-1); }
+  .pack__list summary { cursor: pointer; font-weight: 700; color: var(--patrunjel); }
+  .pack__list ul { margin-top: var(--s-3); padding-left: 1.2rem; display: grid; gap: 4px; color: var(--ink); }
+  .pack__choice { display: grid; gap: 6px; font-weight: 700; color: var(--ink-head); font-size: 0.9375rem; }
+  .pack__choice select { min-height: 48px; padding: 0 0.8rem; border-radius: var(--r-input); border: 1.5px solid var(--line-strong); background: var(--surface); font-size: 1rem; color: var(--ink); }
+  .pack__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-top: var(--s-2); }
+  .price { font-family: var(--font-display); font-size: var(--step-2); color: var(--ink-head); white-space: nowrap; }
+
+  .qty { display: inline-flex; align-items: center; gap: 4px; background: var(--menta); border-radius: var(--r-pill); padding: 4px; }
+  .qty button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--surface); color: var(--patrunjel); font-size: 1.3rem; font-weight: 700; cursor: pointer; }
+  .qty button:hover { background: var(--patrunjel); color: var(--on-green); }
+  .qty button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .qty output { min-width: 2ch; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-head); }
+  .is-in .qty { background: var(--patrunjel); }
+  .is-in .qty output { color: var(--on-green); }
+
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--s-6); }
+  .cats a { padding: 8px 16px; border-radius: var(--r-pill); background: var(--surface); border: 1.5px solid var(--line-strong); color: var(--ink-head); font-weight: 700; text-decoration: none; font-size: 0.9375rem; }
+  .cats a:hover { border-color: var(--patrunjel); }
+  .cat { scroll-margin-top: 100px; margin-top: var(--s-7); }
+  .cat h3 { font-size: var(--step-2); margin-bottom: var(--s-3); }
+  .items { list-style: none; padding: 0; display: grid; }
+  .item { display: grid; grid-template-columns: 1fr auto auto; gap: var(--s-4); align-items: center; padding-block: var(--s-4); border-top: 1px dashed var(--line-strong); }
+  .item__name { font-weight: 700; color: var(--ink-head); }
+  .item__qty { color: var(--ink-muted); font-size: 0.9375rem; }
+  .item .price { font-size: var(--step-1); }
+  .veg { margin-left: 8px; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: var(--r-pill); background: var(--menta); color: var(--patrunjel-900); vertical-align: middle; }
+
+  .checkout { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s-8); align-items: start; }
+  .cart { position: sticky; top: 100px; display: grid; gap: var(--s-4); }
+  .cart__lines { list-style: none; padding: 0; display: grid; gap: var(--s-2); }
+  .cart__lines li { display: flex; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-2); border-bottom: 1px dashed var(--line-strong); }
+  .cart__lines small { display: block; color: var(--ink-muted); }
+  .cart__total { display: flex; justify-content: space-between; font-size: var(--step-1); color: var(--ink-head); }
+  .cart__total b { font-family: var(--font-display); font-weight: 400; font-size: var(--step-2); }
+  .xform, .xdone, .xclosed { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-board); padding: clamp(1.25rem, 1rem + 2vw, 2.5rem); box-shadow: var(--shadow-2); }
+  .xform__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+  .f { display: grid; gap: 6px; border: 0; padding: 0; min-width: 0; }
+  .f--wide { grid-column: 1 / -1; }
+  .f label, .f legend { font-weight: 700; font-size: 0.9375rem; color: var(--ink-head); padding: 0; }
+  .f legend { margin-bottom: 8px; }
+  .opt { font-weight: 400; opacity: 0.75; }
+  .f input, .f textarea { width: 100%; min-height: 50px; padding: 0.75rem 0.9rem; border-radius: var(--r-input); border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 1rem; }
+  .f input:focus-visible, .f textarea:focus-visible { outline: none; border-color: var(--patrunjel); box-shadow: 0 0 0 4px rgb(209 59 37 / 0.25); }
+  .f.is-invalid input { border-color: var(--error); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill input { position: absolute; opacity: 0; pointer-events: none; }
+  .pill span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); border: 1.5px solid var(--line-strong); color: var(--ink-head); font-weight: 500; cursor: pointer; }
+  .pill input:checked + span { background: var(--patrunjel); border-color: var(--patrunjel); color: var(--on-green); }
+  .pill input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+  .check input { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--patrunjel); }
+  .xform__status { margin-top: var(--s-3); font-weight: 500; color: var(--error); }
+  .xdone, .xclosed { display: grid; gap: var(--s-3); }
+  .xdone__h { font-family: var(--font-display); font-size: var(--step-3); color: var(--ink-head); }
+  .is-sent .xform { display: none; }
+
+  .narrow { max-width: 820px; }
+  .xfaq-title { margin-bottom: var(--s-5); }
+  .xfaq { display: grid; }
+  .xfaq details { border-top: 1px solid var(--line-strong); padding-block: var(--s-4); }
+  .xfaq summary { cursor: pointer; font-weight: 700; color: var(--ink-head); font-size: var(--step-1); }
+  .xfaq p { margin-top: var(--s-3); color: var(--ink-muted); }
+
+  .cartbar { position: fixed; z-index: 45; left: 12px; right: 12px; bottom: 16px; display: flex; align-items: center; gap: var(--s-4); padding: 12px 18px; border-radius: var(--r-pill); background: var(--patrunjel-900); color: var(--on-green); text-decoration: none; box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.5); max-width: 560px; margin-inline: auto; }
+  .cartbar:hover { color: var(--on-green); }
+  .cartbar b { font-family: var(--font-display); font-weight: 400; font-size: var(--step-1); }
+  .cartbar__go { margin-left: auto; font-weight: 700; color: var(--galbenus); }
+  @media (max-width: 1080px) { .cartbar { bottom: calc(80px + env(safe-area-inset-bottom)); } }
+
+  @media (max-width: 900px) {
+    .packs, .checkout { grid-template-columns: 1fr; }
+    .cart { position: static; }
+  }
+  @media (max-width: 640px) {
+    .xform__grid { grid-template-columns: 1fr; }
+    .item { grid-template-columns: 1fr auto; row-gap: var(--s-2); }
+    .item__text { grid-column: 1 / -1; }
+  }
+</style>
+
+<script>
+  function initShop() {
+    const shop = document.querySelector<HTMLElement>('[data-shop]');
+    if (!shop || shop.dataset.ready) return;
+    shop.dataset.ready = '1';
+    const lei = (n: number) => `${n.toLocaleString('ro-RO')} lei`;
+    const KEY = 'bc-craciun-cos';
+    const entries = [...shop.querySelectorAll<HTMLElement>('[data-item]')];
+    const counts: Record<string, number> = {};
+    try { Object.assign(counts, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* storage blocked: cart lives in memory */ }
+
+    const linesEl = shop.querySelector<HTMLElement>('[data-lines]')!;
+    const emptyEl = shop.querySelector<HTMLElement>('[data-empty]')!;
+    const totalRow = shop.querySelector<HTMLElement>('[data-totalrow]')!;
+    const totalEl = shop.querySelector<HTMLElement>('[data-total]')!;
+    const bar = shop.querySelector<HTMLAnchorElement>('[data-cartbar]')!;
+    const form = shop.querySelector<HTMLFormElement>('[data-order]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+
+    const lines = () => entries.filter((e) => (counts[e.dataset.item!] || 0) > 0).map((e) => {
+      const n = counts[e.dataset.item!];
+      const choice = e.querySelector<HTMLSelectElement>('[data-choice]')?.value;
+      const unit = e.dataset.unit ? ` (${e.dataset.unit})` : '';
+      return { n, name: e.dataset.name! + unit, note: choice ? `cu ${choice.toLowerCase()}` : '', sum: n * Number(e.dataset.price) };
+    });
+
+    const render = () => {
+      entries.forEach((e) => {
+        const n = counts[e.dataset.item!] || 0;
+        e.querySelector('[data-n]')!.textContent = String(n);
+        e.classList.toggle('is-in', n > 0);
+      });
+      const ls = lines();
+      const total = ls.reduce((a, l) => a + l.sum, 0);
+      const pieces = ls.reduce((a, l) => a + l.n, 0);
+      linesEl.innerHTML = '';
+      ls.forEach((l) => {
+        const li = document.createElement('li');
+        const left = document.createElement('span');
+        left.textContent = `${l.n} × ${l.name}`;
+        if (l.note) { const sm = document.createElement('small'); sm.textContent = l.note; left.append(sm); }
+        const right = document.createElement('span');
+        right.textContent = lei(l.sum);
+        li.append(left, right);
+        linesEl.append(li);
+      });
+      emptyEl.hidden = ls.length > 0;
+      totalRow.hidden = ls.length === 0;
+      totalEl.textContent = lei(total);
+      bar.hidden = ls.length === 0 || shop.classList.contains('is-sent');
+      bar.querySelector('[data-cartcount]')!.textContent = `${pieces} ${pieces === 1 ? 'produs' : 'produse'}`;
+      bar.querySelector('[data-carttotal]')!.textContent = lei(total);
+      try { localStorage.setItem(KEY, JSON.stringify(counts)); } catch { /* ignore */ }
+    };
+
+    entries.forEach((e) => {
+      const id = e.dataset.item!;
+      e.querySelector('[data-inc]')!.addEventListener('click', () => { counts[id] = Math.min(99, (counts[id] || 0) + 1); render(); });
+      e.querySelector('[data-dec]')!.addEventListener('click', () => { counts[id] = Math.max(0, (counts[id] || 0) - 1); render(); });
+      e.querySelector('[data-choice]')?.addEventListener('change', render);
+    });
+
+    // Hide the cart bar while the checkout is on screen
+    const checkout = shop.querySelector('#comanda')!;
+    new IntersectionObserver(([en]) => { bar.classList.toggle('visually-hidden', en.isIntersecting); }).observe(checkout);
+
+    // Delivery address only when delivering
+    const addr = form.querySelector<HTMLElement>('[data-addr]')!;
+    const addrIn = addr.querySelector('input')!;
+    form.querySelectorAll<HTMLInputElement>('[data-deliv]').forEach((r) => r.addEventListener('change', () => {
+      const on = form.querySelector<HTMLInputElement>('[data-deliv="1"]')!.checked;
+      addr.hidden = !on; addrIn.disabled = !on;
+    }));
+
+    // Deadline: countdown in the hero, everything closes by itself after it
+    const deadline = new Date(shop.dataset.deadline!).getTime();
+    const clock = document.querySelector<HTMLElement>('[data-countdown]');
+    const close = () => {
+      shop.classList.add('is-closed');
+      form.hidden = true;
+      shop.querySelector<HTMLElement>('[data-closed]')!.hidden = false;
+      shop.querySelectorAll<HTMLButtonElement>('[data-qty] button').forEach((b) => { b.disabled = true; });
+      bar.hidden = true;
+    };
+    const tick = () => {
+      const left = deadline - Date.now();
+      if (left <= 0) { if (clock) clock.hidden = true; close(); return false; }
+      if (clock) {
+        const set = (u: string, v: number) => { clock.querySelector(`[data-u="${u}"]`)!.textContent = String(v).padStart(2, '0'); };
+        set('d', Math.floor(left / 864e5)); set('h', Math.floor(left / 36e5) % 24); set('m', Math.floor(left / 6e4) % 60);
+      }
+      return true;
+    };
+    if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 30000); }
+
+    const openedAt = Date.now();
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const ls = lines();
+      if (!ls.length) { status.textContent = 'Coșul e gol. Adăugați un pachet sau preparate la bucată.'; return; }
+      const min = Number(shop.dataset.min || 0);
+      const total = ls.reduce((a, l) => a + l.sum, 0);
+      if (min && total < min) { status.textContent = `Comanda minimă este de ${lei(min)}.`; return; }
+      const req = [...form.querySelectorAll<HTMLInputElement>('input[required]:not(:disabled)')];
+      req.forEach((i) => i.closest('.f')?.classList.toggle('is-invalid', !i.checkValidity()));
+      const bad = req.find((i) => !i.checkValidity());
+      if (bad) { status.textContent = bad.type === 'checkbox' ? 'Bifați acordul pentru prelucrarea datelor.' : 'Completați numele, un telefon valid și, la livrare, adresa.'; bad.focus(); return; }
+      if (location.protocol === 'file:') { status.textContent = 'Comanda se trimite doar de pe site-ul online.'; return; }
+      form.querySelector<HTMLInputElement>('[data-f-comanda]')!.value = ls.map((l) => `${l.n} × ${l.name}${l.note ? ', ' + l.note : ''} = ${lei(l.sum)}`).join('\n');
+      form.querySelector<HTMLInputElement>('[data-f-total]')!.value = lei(total);
+      const data = new FormData(form);
+      data.set('elapsed', String(Date.now() - openedAt));
+      const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+      btn.disabled = true; status.textContent = 'Se trimite…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.success) { status.textContent = json.message || 'Comanda nu a plecat. Încercați din nou sau sunați-ne.'; return; }
+        shop.classList.add('is-sent');
+        Object.keys(counts).forEach((k) => delete counts[k]);
+        render();
+        const done = shop.querySelector<HTMLElement>('[data-done]')!;
+        done.hidden = false; done.focus({ preventScroll: true });
+        done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      } catch {
+        status.textContent = 'Comanda nu a plecat. Verificați conexiunea și încercați din nou, sau sunați-ne.';
+      } finally { btn.disabled = false; }
+    });
+
+    render();
+  }
+  document.addEventListener('astro:page-load', initShop);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initShop); else initShop();
+</script>

@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import MenuBoard from '../components/MenuBoard.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { cycle, meals, cycleStart, platePhotos } from '../data/menu-birou';
+import { cycle, meals, cycleStart, platePhotos, note } from '../data/menu-birou';
 import { site } from '../data/site';
 
 const options = [
@@ -31,10 +31,10 @@ const options = [
     <div class="wrap">
       <div class="section-head">
         <h2 id="meniu-h">Meniul pe 4 săptămâni</h2>
-        {cycle.length > 0 && <p>Alegeți săptămâna și ziua ca să vedeți ce gătim.</p>}
+        {cycle.length > 0 && <p>Alegeți săptămâna și ziua ca să vedeți ce gătim. Pentru fiecare preparat sunt trecuți alergenii.</p>}
       </div>
       {cycle.length > 0 ? (
-        <MenuBoard id="office-board" size="full" cycle={cycle} meals={meals} cycleStart={cycleStart} photos={platePhotos} title="Meniul zilei" mainRow={0} note="Meniul se repetă în ciclu de 4 săptămâni." />
+        <MenuBoard id="office-board" size="full" cycle={cycle} meals={meals} cycleStart={cycleStart} photos={platePhotos} title="Meniul zilei" mainRow={-1} note={note} />
       ) : (
         <div class="soon">
           <p class="soon__h">Meniul îl publicăm aici în curând.</p>
