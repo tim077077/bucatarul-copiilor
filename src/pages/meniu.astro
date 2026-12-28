@@ -1,0 +1,126 @@
+---
+// Copy: the client's documents "Cum gândim meniul", "Cine gândește meniul", "Alergii și regimuri speciale" (Dec 2026).
+// Photos: the kitchen's own dishes, taken from the client's page mockups (small); replace with the originals in public/photos/reale.
+import Base from '../layouts/Base.astro';
+import MenuBoard from '../components/MenuBoard.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faqSchema } from '../data/faq';
+import { site } from '../data/site';
+
+const P = (f: string) => `/photos/reale/${f}.webp`;
+const photos = [
+  { title: 'Supe și ciorbe', items: [['Supă de legume', 'supa-legume'], ['Supă cremă cu crutoane', 'supa-crema-crutoane'], ['Supă cu tăiței', 'supa-taitei'], ['Supă cremă', 'supa-crema']] },
+  { title: 'Feluri principale și salate', items: [['Paste cu sos alb', 'paste-sos-alb'], ['Piure și crispy', 'piure-crispy'], ['Legume gătite', 'legume'], ['Salată cu rodie', 'salata-rodie'], ['Orez cu verdeață', 'orez-verdeata'], ['Paste cu brânză', 'paste-branza'], ['Orez și broccoli', 'orez-broccoli'], ['Fructe proaspete', 'fructe']] },
+];
+const principles = [
+  { title: 'Meniu organizat pe 4 săptămâni', text: 'Planificăm meniurile într-un ciclu de 4 săptămâni, pentru a asigura diversitate și echilibru alimentar. Părinții și cadrele didactice cunosc din timp meniul zilnic.' },
+  { title: 'Prânz complet, în fiecare zi', text: 'Pregătim zilnic supe și ciorbe, alături de preparate variate cu carne, legume, paste, orez sau mămăliguță, adaptate nevoilor copiilor.' },
+  { title: 'Gustări din bucătăria noastră', text: 'Checuri, plăcinte, brioșe, papanași și alte bunătăți, pregătite cu grijă, având control asupra ingredientelor folosite.' },
+  { title: 'Ingrediente proaspete, preparate zilnic', text: 'Gătim în fiecare dimineață, folosind ingrediente proaspete, atent selecționate.' },
+];
+const benefits = [
+  { title: 'Creștere și dezvoltare armonioasă', text: 'Aport variat de proteine, vitamine, minerale și alți nutrienți esențiali.' },
+  { title: 'Energie pentru întreaga zi', text: 'Alimentație care susține joaca, învățarea și activitățile fizice.' },
+  { title: 'Susținerea atenției și concentrării', text: 'Mese echilibrate care contribuie la buna funcționare a organismului.' },
+  { title: 'Susținerea sistemului imunitar', text: 'Prin diversitatea nutrienților din alimentație.' },
+  { title: 'O digestie sănătoasă', text: 'Prin includerea legumelor, fructelor și alimentelor bogate în fibre.' },
+  { title: 'Descoperirea unor gusturi noi', text: 'Varietatea preparatelor îi încurajează pe copii să încerce alimente diferite.' },
+  { title: 'Obiceiuri alimentare sănătoase', text: 'Construirea unei relații echilibrate cu mâncarea încă din primii ani de viață.' },
+  { title: 'Bucuria de a mânca împreună', text: 'Masa devine un moment de socializare, descoperire și autonomie.' },
+];
+const allergySteps = [
+  'Utilizăm vase de gătit separate, dedicate fiecărui tip de alergie.',
+  'Pregătim separat meniurile speciale, pentru a reduce riscul de contaminare încrucișată cu alergeni.',
+  'Verificăm cu atenție ingredientele utilizate.',
+  'Respectăm recomandările medicale și particularitățile alimentare ale fiecărui copil.',
+  'Acordăm o atenție deosebită igienei și siguranței alimentare pe parcursul preparării.',
+];
+---
+<Base title="Meniul copiilor, pe 4 săptămâni" description="Meniul pentru creșe, grădinițe și afterschool-uri pe un ciclu de 4 săptămâni: mic dejun, prânz cald și gustare, în varianta standard sau vegetariană." schema={[faqSchema('meniu')]}>
+  <section class="mhero">
+    <div class="wrap">
+      <div class="section-head">
+        <h1>Diversitate, echilibru și gust</h1>
+        <p>Mâncare pregătită cu grijă, cu un meniu organizat pe 4 săptămâni. Alegeți săptămâna și ziua ca să vedeți ce mănâncă copiii, în varianta standard sau vegetariană.</p>
+      </div>
+      <MenuBoard id="full-board" size="full" />
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="poze-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="poze-h">Din farfuriile noastre</h2>
+        <p>O selecție de fotografii reale cu preparatele noastre.</p>
+      </div>
+      {photos.map((g) => (
+        <div class="pgroup">
+          <h3>{g.title}</h3>
+          <ul class="dishes">
+            {g.items.map(([name, f]) => <li><Photo shot={f} src={P(f)} brief={`${name}, preparat din bucătăria noastră`} ratio="5 / 4" /><p>{name}</p></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pr-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pr-h">Cum gândim meniul copiilor</h2>
+        <p>Ne dorim să contribuim la dezvoltarea armonioasă a copiilor și la formarea unor obiceiuri alimentare sănătoase.</p>
+      </div>
+      <ul class="rules">{principles.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="cine-h">
+    <div class="wrap duo">
+      <div class="stack">
+        <h2 id="cine-h">Cine gândește meniul copilului tău?</h2>
+        <p>Știm că, în fiecare dimineață, când îți lași copilul la grădiniță sau la școală, îți dorești să fie în siguranță, să fie fericit și să primească o mâncare sănătoasă și gustoasă.</p>
+        <p>Suntem și noi părinți. Înțelegem această grijă și tocmai de aceea, de peste {site.years} ani, tratăm alimentația copiilor cu pasiune, seriozitate și responsabilitate.</p>
+        <p>Fiecare meniu este conceput de Chef Marius, atent verificat de medicul nutriționist și realizat în conformitate cu normele DSP și DSVSA. Alegem cu grijă ingredientele, adaptăm porțiile vârstei copiilor și gătim proaspăt în fiecare dimineață.</p>
+        <p class="closing">Gătim pentru copiii tăi așa cum gătim pentru propriii noștri copii.</p>
+      </div>
+      <Photo shot="K4" src={P('gatit')} brief="Supă cremă aurie care fierbe într-o oală mare, în bucătăria noastră." ratio="4 / 3" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ben-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="ben-h">Beneficiile pentru copii</h2></div>
+      <ul class="rules">{benefits.map((b) => <li><h3>{b.title}</h3><p>{b.text}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="alergii" aria-labelledby="alg-h">
+    <div class="wrap duo alg">
+      <div class="stack">
+        <h2 id="alg-h">Alergii și regimuri alimentare speciale</h2>
+        <p class="lead">Fiecare copil este unic, iar nevoile sale alimentare merită înțelese și respectate.</p>
+        <p>Știm cât de importantă este liniștea unui părinte atunci când copilul său are o alergie, o intoleranță alimentară sau urmează un regim alimentar special. De aceea, comunicăm încă de la început cu părinții și cadrele didactice, pentru a identifica nevoile individuale și a pregăti meniurile potrivite.</p>
+        <p>Ne dorim ca fiecare copil să se bucure de o mâncare gustoasă alături de colegii săi, fără să se simtă diferit sau exclus.</p>
+      </div>
+      <div class="algbox">
+        <h3>Cum avem grijă de copiii cu nevoi speciale</h3>
+        <ul class="ticks">{allergySteps.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand kind="copii" title="Descoperă meniul potrivit pentru copiii din unitatea ta" text="Pentru noi, alimentația copiilor înseamnă mai mult decât o masă caldă. Înseamnă grijă, responsabilitate și o investiție în viitorul lor. Cereți un exemplu de meniu și o ofertă personalizată." />
+</Base>
+<style>
+  .mhero { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--section-y); }
+  .pgroup + .pgroup { margin-top: var(--s-7); }
+  .pgroup h3 { margin-bottom: var(--s-4); }
+  .dishes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-5); }
+  .dishes p { margin-top: var(--s-2); font-weight: 700; color: var(--ink-head); }
+  .alg { align-items: start; }
+  .algbox { background: var(--surface); border-radius: var(--r-board); padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); box-shadow: var(--shadow-1); }
+  .algbox h3 { margin-bottom: var(--s-4); }
+  #alergii { scroll-margin-top: 80px; }
+  @media (max-width: 760px) { .dishes { grid-template-columns: 1fr 1fr; gap: var(--s-4); } }
+</style>

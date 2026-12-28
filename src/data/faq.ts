@@ -1,16 +1,22 @@
 // confirmed:false answers are drafts — shown only in draft mode, hidden in production
 // until the client confirms the wording.
-export type Faq = { q: string; a: string; confirmed: boolean; tags: string[] };
+export type Faq = { q: string; a: string; confirmed: boolean; tags: string[]; table?: { head: string[]; rows: string[][]; after: string } };
 
 export const faqs: Faq[] = [
+  // First four: the client's document "Întrebări frecvente" (Dec 2026). Prices include 11% VAT in the last column.
   { q: 'Cine face meniul?', confirmed: true, tags: ['gradinite', 'meniu'],
-    a: 'Meniul îl face Chef Marius, pe un ciclu de 4 săptămâni care se repetă. Așa știți dinainte ce mănâncă copiii în fiecare zi, iar porțiile sunt potrivite vârstei lor.' },
+    a: 'Meniurile sunt concepute de Chef Marius, cu peste 14 ani de experiență în alimentația copiilor, și sunt atent verificate de medicul nutriționist. Acestea sunt organizate într-un ciclu de 4 săptămâni, cu preparate variate și porții adaptate vârstei, în conformitate cu normele DSP și DSVSA.' },
   { q: 'Cum gestionați alergiile și regimurile speciale?', confirmed: true, tags: ['gradinite', 'meniu'],
-    a: 'Avem opțiuni pentru alergii și regimuri speciale. Ne spuneți de la început ce nevoi există în grupă, iar noi pregătim variantele potrivite pentru copiii respectivi.' },
+    a: 'Pregătim meniuri adaptate nevoilor alimentare individuale, conform recomandărilor medicale și informațiilor comunicate de părinți. Utilizăm vase de gătit separate, dedicate fiecărui tip de alergie, pentru a reduce riscul de contaminare încrucișată cu alergeni.' },
   { q: 'Ce costă o porție?', confirmed: true, tags: ['gradinite'],
-    a: 'Prețul este fix pe porție, fără costuri ascunse. Îl stabilim în ofertă, în funcție de numărul de copii, de vârste și de mesele de care aveți nevoie.' },
+    a: 'Practicăm prețuri transparente, astfel încât fiecare unitate să își poată planifica bugetul în funcție de mesele solicitate. Meniul complet zilnic costă 27,75 lei cu TVA inclus, iar prânzul cu două feluri 16,65 lei cu TVA inclus.',
+    table: {
+      head: ['Tipul mesei', 'Fără TVA', 'TVA inclus (11%)'],
+      rows: [['Mic dejun', '5,00 lei', '5,55 lei'], ['Prânz, două feluri', '15,00 lei', '16,65 lei'], ['Gustare', '5,00 lei', '5,55 lei'], ['Meniu complet zilnic', '25,00 lei', '27,75 lei']],
+      after: 'Puteți opta pentru meniul complet sau pentru mesele individuale, în funcție de programul și nevoile unității dumneavoastră.',
+    } },
   { q: 'Cum livrați mâncarea?', confirmed: true, tags: ['gradinite'],
-    a: 'Gătim în fiecare dimineață și livrăm mâncarea caldă, la timp, în fiecare zi lucrătoare, direct la ușa unității.' },
+    a: 'Mâncarea este pregătită proaspăt în fiecare dimineață, în bucătăria noastră din Ghiroda, și transportată în recipiente termice, respectând normele de igienă și siguranță alimentară. Programul de livrare este stabilit împreună, în funcție de orarul meselor fiecărei unități.' },
   { q: 'Din ce zone livrați?', confirmed: false, tags: ['gradinite'],
     a: 'Livrăm în Timișoara și în localitățile din jur (Ghiroda, Dumbrăvița, Giroc, Moșnița, Sânmihaiu Român). [de confirmat cu Marius]' },
   { q: 'De la câți copii lucrați?', confirmed: false, tags: ['gradinite'],

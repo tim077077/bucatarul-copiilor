@@ -12,7 +12,7 @@ const cat = categories[category];
   <section class="section" aria-labelledby={`gal-${category}-h`}>
     <div class="wrap">
       <a href={cat.page} class="gl">
-        <Photo shot={`G-${category}`} src={list[0]?.cover} brief="Poză de la unul dintre evenimentele noastre" ratio="16 / 9" />
+        <Photo shot={`G-${category}`} src={list[0]?.cover} brief="Poză de la unul dintre evenimentele noastre" ratio="3 / 2" />
         <div class="gl__text">
           <h2 id={`gal-${category}-h`}>Galerii foto</h2>
           <p>{list.length ? `Poze de la ${list.length} ${list.length === 1 ? 'eveniment' : 'evenimente'}: ${list.slice(0, 3).map((a) => a.title).join(', ')}${list.length > 3 ? ' și altele' : ''}.` : 'Poze de la evenimentele unde am gătit, pe foldere: fiecare eveniment are galeria lui.'}</p>

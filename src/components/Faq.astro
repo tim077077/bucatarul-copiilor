@@ -11,7 +11,18 @@ const collapsible = !!collapseAfter && list.length > collapseAfter + 1;
   {list.map((f, i) => (
     <details class:list={['faq__item', { 'faq__item--draft': !f.confirmed, 'faq__item--more': collapsible && i >= collapseAfter! }]} name="faq">
       <summary><span>{f.q}</span><span class="faq__sign" aria-hidden="true"></span></summary>
-      <div class="faq__a"><div><p>{f.a}</p></div></div>
+      <div class="faq__a"><div>
+        <p>{f.a}</p>
+        {f.table && (
+          <>
+            <table class="faq__table">
+              <thead><tr>{f.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+              <tbody>{f.table.rows.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>)}</tr>)}</tbody>
+            </table>
+            <p>{f.table.after}</p>
+          </>
+        )}
+      </div></div>
     </details>
   ))}
   {collapsible && (
@@ -19,6 +30,12 @@ const collapsible = !!collapseAfter && list.length > collapseAfter + 1;
   )}
 </div>
 <style>
+  .faq__table { width: 100%; border-collapse: collapse; margin-block: var(--s-4); font-variant-numeric: tabular-nums; }
+  .faq__table th, .faq__table td { padding: 10px 8px 10px 0; border-bottom: 1px dashed var(--line-strong); text-align: left; }
+  .faq__table thead th { font-size: var(--step--1); color: var(--ink-muted); }
+  .faq__table td { white-space: nowrap; }
+  .faq__table tbody th { font-weight: 500; color: var(--ink-head); }
+  .faq__table tbody tr:last-child > * { font-weight: 700; border-bottom: 0; }
   .faq { border-top: 1px solid var(--line-strong); }
   .faq__item { border-bottom: 1px solid var(--line-strong); }
   .faq__item--draft summary span:first-child::after { content: ' · de confirmat'; color: var(--rosie); font-family: var(--font-body); font-size: 0.8rem; }

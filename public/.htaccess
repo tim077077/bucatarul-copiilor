@@ -12,7 +12,6 @@ RewriteRule ^(.*)$ https://www.bucatarulcopiilor.ro/$1 [R=301,L]
 RewriteRule ^(landing|feed|comments|wp-admin|wp-login\.php|xmlrpc\.php)(/.*)?$ / [R=301,L]
 
 # Pages merged in the Dec 2026 restructure
-RewriteRule ^meniu(\.html)?/?$ /catering-gradinite#meniu [R=301,NE,L]
 RewriteRule ^evenimente(\.html)?/?$ /evenimente-sportive [R=301,L]
 RewriteRule ^comenzi-craciun(\.html)?/?$ /comenzi [R=301,L]
 

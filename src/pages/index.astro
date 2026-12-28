@@ -10,10 +10,10 @@ import * as orders from '../data/comenzi';
 const promo = (!orders.example || isDraft) && orders.campaignOn() ? orders.campaign : null;
 
 const services = [
-  { href: '/catering-gradinite', title: 'Catering grădiniță, școală și after school', text: 'Mâncare gătită în aceeași dimineață, livrată caldă. Meniu pe 4 săptămâni.', shot: 'H1', brief: 'Farfurie de prânz pentru copii: supă și fel principal, pe o masă de grădiniță.', src: '/photos/meniu/supa-legume.webp' },
-  { href: '/meniul-zilei', title: 'Meniul zilei', text: 'Atelier Board: prânz cald la birou, clasic sau vegetarian, de luni până vineri.', shot: 'H2', brief: 'Prânz în caserolă pe un birou, lumină de zi.' },
-  { href: '/evenimente-private', title: 'Evenimente private sau corporate', text: 'Brunch, platouri, live cooking, bufet sau meniu servit.', shot: 'H3', brief: 'Masă de bufet la un eveniment: platouri și preparate aranjate.' },
-  { href: '/evenimente-sportive', title: 'Evenimente sportive', text: 'Fructe, gustări și mese calde la concursuri, tabere și competiții.', shot: 'H4', brief: 'Masă cu fructe și apă la punctul de alimentare al unui concurs de alergare.' },
+  { href: '/catering-gradinite', title: 'Catering grădiniță, școală și after school', text: 'Mâncare gătită în aceeași dimineață, livrată caldă. Meniu pe 4 săptămâni.', shot: 'H1', brief: 'Farfurie cu orez, carne de pui și pătrunjel, gătită în bucătăria noastră.', src: '/photos/reale/orez-cu-pui.webp' },
+  { href: '/meniul-zilei', title: 'Meniul zilei', text: 'Atelier Board: prânz cald la birou, clasic sau vegetarian, de luni până vineri.', shot: 'H2', brief: 'Supă de roșii cu legume, servită în farfurie adâncă.', src: '/photos/reale/supa.webp' },
+  { href: '/evenimente-private', title: 'Evenimente private sau corporate', text: 'Brunch, platouri, live cooking, bufet sau meniu servit.', shot: 'H3', brief: 'Platou de eveniment cu struguri, covrigei, brânzeturi și fructe.', src: '/photos/reale/platou-fructe.webp' },
+  { href: '/evenimente-sportive', title: 'Evenimente sportive', text: 'Fructe, gustări și mese calde la concursuri, tabere și competiții.', shot: 'H4', brief: 'Bufet cu fructe, brânzeturi și pâine la Timișoara Triathlon.', src: '/photos/reale/triathlon-gustari.webp' },
 ];
 ---
 <Base
@@ -30,10 +30,10 @@ const services = [
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap hero__in">
       <h1 id="hero-h">Mâncare gătită în aceeași zi, de {site.years} ani</h1>
-      <p class="lead">Gătim zilnic pentru peste {site.locations} de grădinițe, școli și after-school-uri din Timișoara și împrejurimi. Prin Atelier Board gătim și prânzul pentru companii și mâncarea pentru evenimente.</p>
+      <p class="lead">Gătim zilnic pentru copiii din peste {site.locations} de creșe, grădinițe și afterschool-uri. Prin Atelier Board gătim și prânzul pentru companii și mâncarea pentru evenimente.</p>
       <div class="hero__actions">
         <Button href="/contact" size="lg">Cere o ofertă</Button>
-        <a href="/catering-gradinite#meniu" class="link-draw">Vezi meniul copiilor</a>
+        <a href="/meniu" class="link-draw">Vezi meniul copiilor</a>
       </div>
     </div>
   </section>
@@ -59,11 +59,11 @@ const services = [
 
   <section class="section section--alt" aria-labelledby="chef-h">
     <div class="wrap chef">
-      <Photo reveal="wipe" shot="C1" brief="Portret Chef Marius în bucătărie, zâmbind, șorț și boneta de bucătar." ratio="4 / 5" />
+      <Photo reveal="wipe" shot="C1" src="/photos/reale/echipa-eveniment.webp" brief="Chef Marius și doi colegi, în șorțuri, la un eveniment." ratio="16 / 9" />
       <div class="chef__copy">
         <h2 id="chef-h">Salut, sunt Marius</h2>
         <blockquote>
-          <p>Sunt în bucătărie de dimineață, pregătesc bunătăți pentru copii. De {site.years} ani gătesc pentru cei mici ca și cum ar fi ai mei: simplu, proaspăt și cu gust.</p>
+          <p>„Pentru mine, cea mai mare satisfacție este să văd copiii mâncând cu poftă, iar părinții având încredere în ceea ce facem.”</p>
         </blockquote>
         <p class="muted">Chef Marius, Bucătarul copiilor</p>
         <a href="/despre" class="link-draw">Află mai multe despre noi</a>
@@ -108,7 +108,7 @@ const services = [
     .services { grid-template-columns: 1fr; gap: var(--s-5); }
     .srv h3 { font-size: var(--step-1); }
     .chef { gap: var(--s-4); }
-    .chef :global(.photo) { width: 7.5rem; aspect-ratio: 1 / 1; border-radius: 50%; }
+    .chef :global(.photo) { width: 100%; }
     .chef :global(.photo__tag) { display: none; }
     .chef blockquote p { font-size: var(--step-1); }
   }

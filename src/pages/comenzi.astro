@@ -278,10 +278,11 @@ const allCats: { c: Category; seasonal: boolean }[] = [...(camp?.categories ?? [
   .f label, .f legend { font-weight: 700; font-size: 0.9375rem; color: var(--ink-head); padding: 0; }
   .f legend { margin-bottom: 8px; }
   .opt { font-weight: 400; opacity: 0.75; }
-  .f input, .f textarea { width: 100%; min-height: 50px; padding: 0.75rem 0.9rem; border-radius: var(--r-input); border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 1rem; }
+  .f input:not([type=radio]), .f textarea { width: 100%; min-height: 50px; padding: 0.75rem 0.9rem; border-radius: var(--r-input); border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 1rem; }
   .f input:focus-visible, .f textarea:focus-visible { outline: none; border-color: var(--patrunjel); box-shadow: 0 0 0 4px rgb(209 59 37 / 0.25); }
   .f.is-invalid input { border-color: var(--error); }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { position: relative; }
   .pill input { position: absolute; opacity: 0; pointer-events: none; }
   .pill span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); border: 1.5px solid var(--line-strong); color: var(--ink-head); font-weight: 500; cursor: pointer; }
   .pill input:checked + span { background: var(--patrunjel); border-color: var(--patrunjel); color: var(--on-green); }

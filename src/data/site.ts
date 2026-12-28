@@ -11,17 +11,22 @@ export const site = {
   facebook: 'https://www.facebook.com/bucatarulcopiilor/',
   instagram: 'https://www.instagram.com/bucatarulcopiilor/',
   years: 14,
-  locations: 50, // client copy (Dec 2026): "peste 50 de unități"
+  locations: 56,        // client documents, Dec 2026
+  portions: 1000,       // cooked daily, approx.
 };
+
+import { example as ordersAreExamples } from './comenzi';
 
 // Structure from the client's brief (Dec 2026). `label` is the short header label, `name` the full one.
 export const nav = [
   { href: '/despre', label: 'Despre noi', name: 'Despre noi' },
   { href: '/catering-gradinite', label: 'Grădinițe și școli', name: 'Catering grădiniță, școală și after school' },
+  { href: '/meniu', label: 'Meniu copii', name: 'Meniul copiilor' },
   { href: '/meniul-zilei', label: 'Meniul zilei', name: 'Meniul zilei' },
   { href: '/evenimente-private', label: 'Evenimente private', name: 'Evenimente private sau corporate' },
   { href: '/evenimente-sportive', label: 'Evenimente sportive', name: 'Evenimente sportive' },
-  { href: '/comenzi', label: 'Comandă online', name: 'Comandă online' },
+  // online orders join the menu once the real products and prices are in (src/data/comenzi.ts)
+  ...(ordersAreExamples ? [] : [{ href: '/comenzi', label: 'Comandă online', name: 'Comandă online' }]),
 ];
 
 // Offer request kinds: one form, four variants (see OfferForm.astro and /contact?tip=...)

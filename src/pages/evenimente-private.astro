@@ -4,10 +4,20 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import GalleryLink from '../components/GalleryLink.astro';
+import Photo from '../components/Photo.astro';
 
 const ways = [
   { title: 'Livrăm preparatele gata aranjate', text: 'La locul și ora stabilite.' },
   { title: 'Venim cu echipa noastră la eveniment', text: 'Când evenimentul o cere, suntem prezenți alături de dumneavoastră: pregătim, servim și avem grijă ca totul să meargă perfect. Prezența noastră aduce un plus de valoare evenimentului și le oferă invitaților o experiență pe care o vor ține minte.' },
+];
+// "Ce pregătim pentru evenimentul tău?" (client document, Dec 2026)
+const occasions = [
+  { title: 'Evenimente private și corporate', text: 'Prin conceptul Atelier Board, oferim experiențe gastronomice care îmbină gustul, eleganța și creativitatea, pentru întâlniri de afaceri, petreceri și momente speciale.',
+    points: ['Aniversări și petreceri private', 'Evenimente corporate și team building-uri', 'Conferințe, recepții și Christmas party', 'Grazing tables, finger food și bufete premium', 'Coffee break și live cooking'] },
+  { title: 'Petreceri și aniversări pentru copii', text: 'Preparatele preferate ale celor mici, pentru momente de neuitat.',
+    points: ['Bufete și platouri tematice', 'Mini burgeri, wrap-uri și mini crispy', 'Gustări dulci și sărate', 'Platouri cu fructe proaspete'] },
+  { title: 'Tabere și excursii pentru copii', text: 'Mâncare gustoasă pentru zile pline de aventură și mișcare.',
+    points: ['Mic dejun, prânz, cină și gustări', 'Meniuri adaptate vârstei și activităților copiilor', 'Pachete individuale pentru excursii', 'Opțiuni pentru alergii și regimuri speciale'] },
 ];
 const menus = [
   { title: 'Brunch', text: 'Preparate calde și reci, pentru dimineți sau prânzuri relaxate.' },
@@ -17,7 +27,7 @@ const menus = [
 ];
 ---
 <Base title="Evenimente private și corporate" description="Atelier Board by Bucătarul Copiilor: catering pentru petreceri de firmă, aniversări, botezuri și întâlniri cu partenerii. Brunch, platouri, live cooking, bufet sau meniu servit.">
-  <PageHero eyebrow="Atelier Board by Bucătarul Copiilor" title="Evenimente private și corporate" lead="Nu livrăm doar mâncare, ci o experiență. Fie că organizați o petrecere de Crăciun pentru echipă, o aniversare, un botez sau o întâlnire cu partenerii, ne ocupăm de tot ce ține de mâncare, ca dumneavoastră să vă puteți bucura de eveniment alături de invitați." shot="EP1" brief="Masă de bufet aranjată la un eveniment de firmă: platouri, brunch, lumini calde." cta="Cere o ofertă pentru eveniment" ctaHref="#cerere-privat" />
+  <PageHero eyebrow="Atelier Board by Bucătarul Copiilor" title="Evenimente private și corporate" lead="Nu livrăm doar mâncare, ci o experiență. Fie că organizați o petrecere de Crăciun pentru echipă, o aniversare, un botez sau o întâlnire cu partenerii, ne ocupăm de tot ce ține de mâncare, ca dumneavoastră să vă puteți bucura de eveniment alături de invitați." shot="EP1" src="/photos/reale/platou-fructe.webp" brief="Platou de eveniment cu struguri, covrigei, brânzeturi, fructe și pâine de casă." cta="Cere o ofertă pentru eveniment" ctaHref="#cerere-privat" />
 
   <section class="section section--alt" aria-labelledby="cum-h">
     <div class="wrap">
@@ -30,10 +40,33 @@ const menus = [
     </div>
   </section>
 
+  <section class="section" aria-labelledby="oc-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="oc-h">Ce pregătim pentru evenimentul tău?</h2>
+        <p>Fiecare eveniment are povestea lui. Noi îi oferim gustul potrivit. Personalizăm fiecare meniu în funcție de ocazie, numărul invitaților, preferințe și buget.</p>
+      </div>
+      <ul class="cards">
+        {occasions.map((o) => <li><h3>{o.title}</h3><p>{o.text}</p><ul class="ticks">{o.points.map((p) => <li>{p}</li>)}</ul></li>)}
+      </ul>
+      <p class="also">Organizați o competiție? <a href="/evenimente-sportive">Vedeți cateringul pentru evenimente sportive</a>.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="oameni-h">
+    <div class="wrap duo">
+      <Photo shot="EP2" src="/photos/reale/echipa-eveniment.webp" brief="Chef Marius și doi colegi, în șorțuri, la un eveniment." ratio="16 / 9" />
+      <div class="stack">
+        <h2 id="oameni-h">Oamenii din spatele evenimentelor</h2>
+        <p class="lead">Chef Marius și colegii săi, la un eveniment. Indiferent de ocazie, aducem la aceeași masă pasiunea pentru gastronomie, creativitatea și bucuria de a fi împreună.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="ce-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="ce-h">Ce pregătim</h2>
+        <h2 id="ce-h">Stilul meniului</h2>
         <p>Pentru fiecare eveniment pregătim un meniu potrivit numărului de invitați și stilului pe care îl doriți.</p>
       </div>
       <ul class="menus">
@@ -47,6 +80,7 @@ const menus = [
   <CtaBand kind="privat" compact={false} id="cerere-privat" title="Organizați un eveniment?" text="Ne spuneți data, locul și numărul de invitați, iar noi vă trimitem o propunere de meniu și prețul." />
 </Base>
 <style>
+  .also { margin-top: var(--s-6); }
   .ways { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); counter-reset: w; }
   .ways li { counter-increment: w; background: var(--surface); border-radius: var(--r-card); padding: var(--s-6); box-shadow: var(--shadow-1); }
   .ways li::before { content: counter(w); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--rosie); color: #fff; font-weight: 700; margin-bottom: var(--s-4); }

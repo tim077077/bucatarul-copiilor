@@ -1,106 +1,82 @@
 ---
-// Copy: the client's brief (Dec 2026), "4. Despre noi".
+// Copy: the client's document "Despre noi – Povestea Bucătarul Copiilor" (Dec 2026).
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
-import Unconfirmed from '../components/Unconfirmed.astro';
-import { site, isDraft } from '../data/site';
+import { site } from '../data/site';
 
-const forKids = [
-  { title: 'Porții pe vârste', text: 'Gramaje potrivite pentru cei mici și pentru cei mai mari.', ok: true },
-  { title: 'Variantă vegetariană', text: 'Pentru fiecare zi, cu supe pe bază de legume.', ok: true },
-  { title: 'Alergii și intoleranțe', text: 'Pentru fiecare preparat sunt trecute ingredientele și alergenii.', ok: false },
-  { title: 'Transparență', text: 'La cerere, primiți meniul cu calorii și valori nutriționale.', ok: false },
+const figures = [
+  { n: `Peste ${site.years}`, t: 'ani de experiență' },
+  { n: `Peste ${site.locations}`, t: 'unități partenere' },
+  { n: `Aproximativ ${site.portions.toLocaleString('ro-RO', { useGrouping: 'always' } as Intl.NumberFormatOptions)}`, t: 'porții pregătite zilnic' },
 ];
 const values = [
-  { title: 'Simplu și proaspăt', text: 'Mâncare gătită în aceeași zi, fără scurtături și fără risipă.' },
-  { title: 'Seriozitate', text: 'Livrare caldă, la timp, la un preț accesibil, stabilit în contract.' },
-  { title: 'Grijă pentru fiecare copil', text: 'Porții și gramaje pe vârste și variante pentru toate tipurile de meniu.' },
+  { title: 'Prospețime și calitate', text: 'Alegem ingrediente atent selecționate și gătim în fiecare dimineață preparate gustoase, familiare și potrivite copiilor.' },
+  { title: 'Profesionalism și siguranță', text: 'Meniurile sunt atent verificate de medicul nutriționist, iar activitatea noastră respectă normele DSP și DSVSA.' },
+  { title: 'Seriozitate și punctualitate', text: 'Respectăm programul de livrare și condițiile stabilite împreună cu fiecare partener.' },
+  { title: 'Grijă pentru fiecare copil', text: 'Adaptăm porțiile vârstei și pregătim meniuri speciale pentru copiii cu alergii, intoleranțe sau alte restricții alimentare.' },
+  { title: 'Familie și comunitate', text: 'Credem în puterea exemplului personal, în relațiile construite pe respect și în bucuria de a contribui la dezvoltarea generațiilor viitoare.' },
 ];
 ---
-<Base title="Despre noi" description={`Bucătarul copiilor: o bucătărie cu peste ${site.years} ani de experiență în gătitul pentru copii. Gătim zilnic pentru grădinițe, școli și after-school-uri.`}>
-  <PageHero title="Cine suntem" lead={`Suntem o bucătărie cu peste ${site.years} ani de experiență în gătitul pentru copii. În fiecare zi pregătim mâncare pentru sute de copii din grădinițe, școli și after-school-uri.`} shot="K1" brief="Bucătăria Bucătarul copiilor, cadru larg: echipa la lucru, inox curat, lumină naturală." ratio="3 / 2" />
+<Base title="Despre noi: povestea Bucătarul copiilor" description={`De peste ${site.years} ani gătim pentru copii așa cum gătim pentru ai noștri. Povestea lui Chef Marius și a bucătăriei din Ghiroda.`}>
+  <PageHero title="Povestea Bucătarul copiilor" lead={`De peste ${site.years} ani, gătim pentru copiii voștri așa cum gătim pentru propriii noștri copii.`} shot="K1" src="/photos/reale/echipa-eveniment.webp" brief="Chef Marius și doi colegi, în șorțuri, la un eveniment." ratio="16 / 9" />
 
-  <section class="section section--alt" aria-labelledby="calitate-h">
-    <div class="wrap narrow stack">
-      <h2 id="calitate-h" class="visually-hidden">Ce gătim</h2>
-      <p class="lead">Gătim cu ingrediente proaspete, de cea mai bună calitate, pentru că mâncarea pe care o servim ne reprezintă. Clienții noștri apreciază atât gustul și calitatea preparatelor, cât și porțiile generoase.</p>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="story-h">
-    <div class="wrap story">
-      <Photo reveal="wipe" shot="C1" brief="Portret Chef Marius în bucătărie, zâmbind, șorț și boneta de bucătar." ratio="4 / 5" />
+  <section class="section section--alt" aria-labelledby="poveste-h">
+    <div class="wrap duo top">
+      <h2 id="poveste-h">Cum a început</h2>
       <div class="stack">
-        <h2 id="story-h">Omul din spatele meniului</h2>
-        <p class="lead">Chef Marius a construit această bucătărie de la zero și este omul din spatele fiecărui meniu.</p>
-        <p>
-          {isDraft
-            ? <Unconfirmed>Împreună cu nutriționistul, alcătuiește meniuri adaptate special pentru copii, cu ingrediente atent selecționate.</Unconfirmed>
-            : 'El alcătuiește meniurile, adaptate special pentru copii, cu ingrediente atent selecționate.'}
-        </p>
-        <div class="facts">
-          <div><h3>Unde ajungem</h3><p>Livrăm zilnic în peste {site.locations} de unități din Timișoara și împrejurimi.</p></div>
-          <div><h3>O zi în bucătăria noastră</h3><p>Începem dimineața devreme. Totul se gătește în aceeași zi și pleacă la drum cât mai repede, ca să ajungă la timp la fiecare client.</p></div>
-        </div>
+        <p>Povestea noastră a început din dorința de a le oferi copiilor o alimentație sănătoasă, echilibrată și gustoasă.</p>
+        <p>Experiența în educație și în administrarea unei grădinițe ne-a ajutat să înțelegem nevoile copiilor, așteptările părinților și provocările instituțiilor de învățământ.</p>
+        <p>Astăzi, din bucătăria noastră din Ghiroda, gătim zilnic pentru copiii din peste {site.locations} de creșe, grădinițe și afterschool-uri, păstrând valorile de familie de la care am pornit.</p>
       </div>
+      <dl class="figs">{figures.map((f) => <div><dt>{f.t}</dt><dd>{f.n}</dd></div>)}</dl>
     </div>
   </section>
 
-  <section class="section section--alt" aria-labelledby="kids-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="kids-h">Meniuri gândite pentru fiecare copil</h2></div>
-      <ul class="vals vals--4">
-        {forKids.filter((f) => f.ok || isDraft).map((f) => (
-          <li><h3>{f.title}</h3><p>{f.ok ? f.text : <Unconfirmed>{f.text}</Unconfirmed>}</p></li>
-        ))}
-        {!isDraft && <li><h3>Alergii</h3><p>Ne spuneți ce nevoi are fiecare copil, iar noi pregătim variantele potrivite.</p></li>}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="val-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="val-h">Ce ne definește</h2></div>
-      <ul class="vals">
-        {values.map((v) => <li><h3>{v.title}</h3><p>{v.text}</p></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section section--green on-green" aria-labelledby="more-h">
-    <div class="wrap more">
+  <section class="section" aria-labelledby="chef-h">
+    <div class="wrap chef">
+      <Photo reveal="wipe" shot="C1" src="/photos/reale/chef-marius-eveniment.webp" brief="Chef Marius, în șorț, lângă o masă cu platouri de fructe la un eveniment în aer liber." ratio="4 / 5" />
       <div class="stack">
-        <h2 id="more-h">Nu gătim doar pentru grădinițe</h2>
-        <p class="lead">Prin Atelier Board gătim prânzul pentru companii, cu meniu clasic și vegetarian în fiecare zi. Pentru evenimentul tău pregătim brunch, platouri cu charcuterie sau live cooking.</p>
-      </div>
-      <div class="more__links">
-        <a href="/meniul-zilei" class="more__link">Meniul zilei pentru companii <span aria-hidden="true">→</span></a>
-        <a href="/evenimente-private" class="more__link">Evenimente private și corporate <span aria-hidden="true">→</span></a>
-        <a href="/evenimente-sportive" class="more__link">Evenimente sportive <span aria-hidden="true">→</span></a>
+        <h2 id="chef-h">Chef Marius</h2>
+        <p class="lead">Soț, tată, antreprenor, bucătar și pasionat de sport.</p>
+        <p>Economist de profesie, Marius și-a început cariera în domeniul bancar. În anul 2009, împreună cu soția sa, Andreea, a pornit pe drumul antreprenoriatului în educație, prin înființarea Grădiniței Pygmalion.</p>
+        <p>Experiența de părinte și implicarea în educația copiilor l-au determinat să descopere o nouă pasiune: gastronomia. A urmat cursurile de bucătar și a transformat această pasiune într-o activitate dedicată alimentației celor mici.</p>
+        <p>Astăzi, Chef Marius coordonează conceperea meniurilor, verificate de medicul nutriționist, și urmărește calitatea preparatelor care pleacă zilnic din bucătăria noastră.</p>
+        <p>Pasiunea pentru sport și experiența acumulată în peste 100 de competiții sportive i-au întărit convingerea că alimentația echilibrată, disciplina și consecvența sunt importante pentru o viață sănătoasă.</p>
+        <blockquote class="closing">„Pentru mine, cea mai mare satisfacție este să văd copiii mâncând cu poftă, iar părinții având încredere în ceea ce facem.”</blockquote>
       </div>
     </div>
   </section>
 
-  <CtaBand kind="pick" title="Cereți o ofertă" text="Alegeți ce vă interesează și lăsați-ne un telefon. Vă răspundem cu o propunere și prețul, fără niciun angajament." />
+  <section class="section section--alt" aria-labelledby="val-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="val-h">În ce credem</h2></div>
+      <ul class="rules" style="--cols: 3">{values.map((v) => <li><h3>{v.title}</h3><p>{v.text}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="kit-h">
+    <div class="wrap duo">
+      <div class="stack">
+        <h2 id="kit-h">Bucătăria și echipa noastră</h2>
+        <p class="lead">În fiecare dimineață, de la ora 5:00, bucătăria din Ghiroda prinde viață.</p>
+        <p>O echipă dedicată se ocupă de pregătirea ingredientelor, gătit, porționare, meniuri speciale, igienizare și livrare. Investim în echipamente profesionale, în organizarea proceselor și în dezvoltarea echipei, pentru a oferi constant servicii de calitate.</p>
+        <p>În spatele fiecărei porții se află oameni care înțeleg că alimentația copiilor nu este doar o meserie, ci o responsabilitate.</p>
+      </div>
+      <Photo shot="K2" src="/photos/reale/gatit.webp" brief="Supă cremă aurie care fierbe într-o oală mare, în bucătăria noastră." ratio="4 / 3" />
+    </div>
+  </section>
+
+  <CtaBand kind="pick" title="Hai să ne cunoaștem!" text="Ne dorim să fim mai mult decât un furnizor de catering: un sprijin real pentru părinți, educatori și instituțiile de învățământ." />
 </Base>
 <style>
-  .narrow { max-width: 820px; }
-  .story { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s-8); align-items: center; }
-  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); margin-top: var(--s-4); }
-  .facts div { border-top: 2px solid var(--patrunjel); padding-top: var(--s-4); }
-  .facts h3, .vals h3 { font-size: var(--step-1); margin-bottom: var(--s-2); }
-  .facts p, .vals p { color: var(--ink-muted); }
-  .vals { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); }
-  .vals--4 { grid-template-columns: repeat(4, 1fr); }
-  .vals li { border-top: 2px solid var(--patrunjel); padding-top: var(--s-4); }
-  .more { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s-8); align-items: center; }
-  .more .lead { color: var(--on-green-muted); }
-  .more__links { display: grid; gap: var(--s-3); }
-  .more__link { display: flex; justify-content: space-between; gap: var(--s-4); padding: var(--s-4) var(--s-5); border-radius: var(--r-card); background: rgb(255 255 255 / 0.08); color: var(--on-green); font-weight: 700; text-decoration: none; }
-  .more__link:hover { background: rgb(255 255 255 / 0.16); color: var(--on-green); }
-  @media (max-width: 980px) { .vals--4 { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 900px) { .story, .more { grid-template-columns: 1fr; gap: var(--s-6); } .vals { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .facts, .vals--4 { grid-template-columns: 1fr; } }
+  .top { align-items: start; }
+  .figs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); }
+  .figs div { display: flex; flex-direction: column-reverse; border-top: 2px solid var(--patrunjel); padding-top: var(--s-4); }
+  .figs dd { font-family: var(--font-display); font-size: var(--step-3); color: var(--ink-head); line-height: 1.15; }
+  .figs dt { color: var(--ink-muted); }
+  .chef { display: grid; grid-template-columns: 4fr 8fr; gap: var(--s-8); align-items: start; }
+  @media (max-width: 860px) { .chef { grid-template-columns: 1fr; gap: var(--s-6); } .chef :global(.photo) { max-width: 260px; width: 100%; } }
+  @media (max-width: 640px) { .figs { grid-template-columns: 1fr; gap: var(--s-4); } }
 </style>
