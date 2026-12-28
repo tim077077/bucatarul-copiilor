@@ -2,23 +2,25 @@
 // Inner-page opening: heading + lead on the left, one photograph on the right.
 import Photo from './Photo.astro';
 import Button from './Button.astro';
-interface Props { title: string; lead: string; shot: string; brief: string; ratio?: string; cta?: string; ctaHref?: string; eyebrow?: string; src?: string }
+interface Props { title: string; lead: string; shot?: string; brief?: string; ratio?: string; cta?: string; ctaHref?: string; eyebrow?: string; src?: string }
 const { title, lead, shot, brief, ratio = '4 / 3', cta = 'Cere o ofertă', ctaHref = '/contact', eyebrow, src } = Astro.props;
 ---
 <section class="phero">
-  <div class="wrap phero__grid">
+  <div class:list={["wrap", "phero__grid", { "phero__grid--solo": !shot && !Astro.slots.has("side") }]}>
     <div class="phero__copy">
       {eyebrow && <p class="phero__eyebrow">{eyebrow}</p>}
       <h1>{title}</h1>
       <p class="lead">{lead}</p>
       <div class="phero__actions"><Button href={ctaHref} size="lg">{cta}</Button><slot name="actions" /></div>
     </div>
-    <Photo shot={shot} src={src} brief={brief} ratio={ratio} eager />
+    {shot && <Photo shot={shot} src={src} brief={brief ?? ''} ratio={ratio} eager />}
+    <slot name="side" />
   </div>
 </section>
 <style>
   .phero { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--section-y); }
   .phero__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); align-items: center; }
+  .phero__grid--solo { grid-template-columns: minmax(0, 46rem); }
   .phero__copy { display: grid; gap: var(--s-5); }
   .phero h1 { font-size: var(--step-5); }
   .phero__eyebrow { font-weight: 700; font-size: var(--step--1); letter-spacing: 0.06em; text-transform: uppercase; color: var(--rosie); }

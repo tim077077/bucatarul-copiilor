@@ -26,9 +26,9 @@ npm run build && npm run preview
 | `tools/` | Logo trace, favicon/OG generator, screenshot, overflow, axe and functional scripts |
 
 ## Restructure (Dec 2026, client brief)
-- Pages: `/despre`, `/catering-gradinite` , `/meniu` (kids' 4-week menu, photos, allergies), `/meniul-zilei`
-  (Atelier Board, office lunch), `/evenimente-private`, `/evenimente-sportive`, `/contact` (one form, four kinds;
-  `?tip=copii|birou|privat|sport` preselects). Old `/evenimente` 301s to `/evenimente-sportive`.
+- Menu as in the client's mockups: `/catering-gradinite`, `/evenimente` (hub for `/evenimente-sportive`, `/evenimente-private`,
+  `/meniul-zilei`), `/meniu`, `/despre`. `/contact`: one form, four kinds (`?tip=copii|birou|privat|sport`).
+- Photos are never shown above their own pixel size; when originals arrive, replace the files and enlarge the layouts.
 - Client documents of Dec 2026 (nutritionist, separate pans for allergies, prices, story) are published as written.
   Child photos stay out until the parents' written consent exists.
 - `public/photos/reale`: real photos; most are small crops from the client's mockups, to be replaced by originals.

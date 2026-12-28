@@ -21,7 +21,7 @@ const services = [
         <p class="lead">Știm ce înseamnă un eveniment sportiv reușit, atât din perspectiva organizatorului, cât și a sportivului. Cu experiența acumulată de Chef Marius în peste 100 de competiții sportive, înțelegem importanța alimentației, a organizării și a respectării programului.</p>
         <p>Oferim soluții de catering personalizate pentru concursuri de alergare, trail running, triatlon, competiții de ciclism și alte evenimente sportive.</p>
       </div>
-      <Photo shot="E2" src="/photos/reale/triathlon-masa.webp" brief="Masă lungă cu platouri de fructe și gustări la Timișoara Triathlon, 19–20 iulie 2025." ratio="3 / 2" />
+      <Photo shot="E2" src="/photos/reale/etajera-fructe.webp" brief="Etajeră de lemn cu portocale, căpșuni, piersici și struguri la Timișoara Triathlon." ratio="1 / 1" />
     </div>
   </section>
 
@@ -39,9 +39,9 @@ const services = [
         <p>Timișoara Triathlon, Șiria Winter Trail, Medieval Trail și Harvest Run sunt câteva dintre evenimentele în care am îmbinat pasiunea pentru gastronomie cu bucuria sportului și a comunității.</p>
       </div>
       <div class="shots">
-        <Photo shot="E3" src="/photos/reale/triathlon-platouri.webp" brief="Platouri cu brânzeturi, mezeluri și legume la Timișoara Triathlon." ratio="3 / 2" />
-        <Photo shot="E4" src="/photos/reale/chef-marius-eveniment.webp" brief="Chef Marius lângă o masă cu platouri de fructe, la un eveniment gastronomic în aer liber." ratio="3 / 4" />
-        <Photo shot="E5" src="/photos/reale/etajera-fructe.webp" brief="Etajeră de lemn cu portocale, căpșuni, piersici și struguri la Timișoara Triathlon." ratio="3 / 4" />
+        <Photo shot="E3" src="/photos/reale/triathlon-detaliu.webp" brief="Masă cu cozonac, fructe, brânzeturi și flori la Timișoara Triathlon." ratio="1 / 1" />
+        <Photo shot="E4" src="/photos/reale/masa-cu-flori.webp" brief="Masă de eveniment cu flori, struguri, pâine de casă și platouri." ratio="1 / 1" />
+        <Photo shot="E5" src="/photos/reale/platou-fructe.webp" brief="Struguri, covrigei, brânzeturi și fructe pe un platou de lemn." ratio="1 / 1" />
       </div>
       <p>Adaptăm fiecare ofertă în funcție de specificul competiției, numărul participanților, program și buget.</p>
     </div>
@@ -53,6 +53,6 @@ const services = [
 </Base>
 <style>
   .srv { grid-template-columns: 1fr 1fr; gap: var(--s-4) var(--s-7); font-size: var(--step-1); }
-  .shots { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--s-5); align-items: end; margin-bottom: var(--s-6); }
-  @media (max-width: 760px) { .srv { grid-template-columns: 1fr; font-size: var(--step-0); } .shots { grid-template-columns: 1fr 1fr; } .shots > :global(:first-child) { grid-column: 1 / -1; } }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-5); margin-bottom: var(--s-6); }
+  @media (max-width: 760px) { .srv { grid-template-columns: 1fr; font-size: var(--step-0); } .shots { gap: var(--s-3); } }
 </style>

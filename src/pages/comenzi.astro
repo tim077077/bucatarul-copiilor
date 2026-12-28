@@ -305,7 +305,7 @@ const allCats: { c: Category; seasonal: boolean }[] = [...(camp?.categories ?? [
   .cartbar:hover { color: var(--on-green); }
   .cartbar b { font-family: var(--font-display); font-weight: 400; font-size: var(--step-1); }
   .cartbar__go { margin-left: auto; font-weight: 700; color: var(--galbenus); }
-  @media (max-width: 1200px) { .cartbar { bottom: calc(80px + env(safe-area-inset-bottom)); } }
+  @media (max-width: 920px) { .cartbar { bottom: calc(80px + env(safe-area-inset-bottom)); } }
 
   @media (max-width: 900px) {
     .packs, .checkout { grid-template-columns: 1fr; }

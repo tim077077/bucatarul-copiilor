@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
+import LunchExample from '../components/LunchExample.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Button from '../components/Button.astro';
@@ -27,7 +28,7 @@ const steps = [
 ];
 ---
 <Base title="Catering pentru creșe, grădinițe și afterschool-uri" description={`Mâncare gătită proaspăt în fiecare dimineață și livrată caldă, pentru copiii din peste ${site.locations} de creșe, grădinițe și afterschool-uri. Meniu complet zilnic: 27,75 lei cu TVA.`} schema={[faqSchema('gradinite')]}>
-  <PageHero title="Catering pentru creșe, grădinițe și afterschool-uri" lead={`Copii fericiți, părinți liniștiți, parteneri de încredere. De peste ${site.years} ani, gătim zilnic cu grijă și responsabilitate pentru copiii din peste ${site.locations} de creșe, grădinițe și afterschool-uri.`} shot="P2" src="/photos/reale/orez-cu-pui.webp" brief="Farfurie cu orez, carne de pui și pătrunjel, gătită în bucătăria noastră." ctaHref="#cerere-copii" />
+  <PageHero title="Catering pentru creșe, grădinițe și afterschool-uri" lead={`Copii fericiți, părinți liniștiți, parteneri de încredere. De peste ${site.years} ani, gătim zilnic cu grijă și responsabilitate pentru copiii din peste ${site.locations} de creșe, grădinițe și afterschool-uri.`} ctaHref="#cerere-copii"><LunchExample slot="side" /></PageHero>
 
   <section class="section section--alt" id="meniu" aria-labelledby="part-h">
     <div class="wrap duo">
@@ -63,14 +64,14 @@ const steps = [
   </section>
 
   <section class="section section--alt" aria-labelledby="zi-h">
-    <div class="wrap duo">
+    <div class="wrap duo duo--small">
       <div class="stack">
         <h2 id="zi-h">Cum arată o zi cu noi</h2>
         <dl class="day">
           {day.map((d) => <div><dt>{d.when}</dt><dd><b>{d.title}.</b> {d.text}</dd></div>)}
         </dl>
       </div>
-      <Photo shot="P3" src="/photos/reale/gatit.webp" brief="Supă cremă aurie care fierbe într-o oală mare, dimineața, în bucătăria noastră." ratio="4 / 3" />
+      <Photo shot="P3" src="/photos/reale/gatit.webp" brief="Supă cremă aurie care fierbe într-o oală mare, dimineața, în bucătăria noastră." ratio="364 / 257" />
     </div>
   </section>
 

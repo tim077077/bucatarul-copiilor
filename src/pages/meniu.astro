@@ -9,9 +9,8 @@ import { faqSchema } from '../data/faq';
 import { site } from '../data/site';
 
 const P = (f: string) => `/photos/reale/${f}.webp`;
-const photos = [
-  { title: 'Supe și ciorbe', items: [['Supă de legume', 'supa-legume'], ['Supă cremă cu crutoane', 'supa-crema-crutoane'], ['Supă cu tăiței', 'supa-taitei'], ['Supă cremă', 'supa-crema']] },
-  { title: 'Feluri principale și salate', items: [['Paste cu sos alb', 'paste-sos-alb'], ['Piure și crispy', 'piure-crispy'], ['Legume gătite', 'legume'], ['Salată cu rodie', 'salata-rodie'], ['Orez cu verdeață', 'orez-verdeata'], ['Paste cu brânză', 'paste-branza'], ['Orez și broccoli', 'orez-broccoli'], ['Fructe proaspete', 'fructe']] },
+const dishes = [
+  ['Supă de legume', 'supa-legume'], ['Supă cremă cu crutoane', 'supa-crema-crutoane'], ['Supă cu tăiței', 'supa-taitei'], ['Supă cremă', 'supa-crema'], ['Paste cu sos alb', 'paste-sos-alb'], ['Piure și crispy', 'piure-crispy'], ['Legume gătite', 'legume'], ['Salată cu rodie', 'salata-rodie'], ['Orez cu verdeață', 'orez-verdeata'], ['Paste cu brânză', 'paste-branza'], ['Orez și broccoli', 'orez-broccoli'], ['Fructe proaspete', 'fructe'],
 ];
 const principles = [
   { title: 'Meniu organizat pe 4 săptămâni', text: 'Planificăm meniurile într-un ciclu de 4 săptămâni, pentru a asigura diversitate și echilibru alimentar. Părinții și cadrele didactice cunosc din timp meniul zilnic.' },
@@ -54,14 +53,9 @@ const allergySteps = [
         <h2 id="poze-h">Din farfuriile noastre</h2>
         <p>O selecție de fotografii reale cu preparatele noastre.</p>
       </div>
-      {photos.map((g) => (
-        <div class="pgroup">
-          <h3>{g.title}</h3>
-          <ul class="dishes">
-            {g.items.map(([name, f]) => <li><Photo shot={f} src={P(f)} brief={`${name}, preparat din bucătăria noastră`} ratio="5 / 4" /><p>{name}</p></li>)}
-          </ul>
-        </div>
-      ))}
+      <ul class="dishes">
+        {dishes.map(([name, f]) => <li><Photo shot={f} src={P(f)} brief={`${name}, preparat din bucătăria noastră`} ratio="5 / 4" /><p>{name}</p></li>)}
+      </ul>
     </div>
   </section>
 
@@ -76,7 +70,7 @@ const allergySteps = [
   </section>
 
   <section class="section section--alt" aria-labelledby="cine-h">
-    <div class="wrap duo">
+    <div class="wrap duo duo--small">
       <div class="stack">
         <h2 id="cine-h">Cine gândește meniul copilului tău?</h2>
         <p>Știm că, în fiecare dimineață, când îți lași copilul la grădiniță sau la școală, îți dorești să fie în siguranță, să fie fericit și să primească o mâncare sănătoasă și gustoasă.</p>
@@ -84,7 +78,7 @@ const allergySteps = [
         <p>Fiecare meniu este conceput de Chef Marius, atent verificat de medicul nutriționist și realizat în conformitate cu normele DSP și DSVSA. Alegem cu grijă ingredientele, adaptăm porțiile vârstei copiilor și gătim proaspăt în fiecare dimineață.</p>
         <p class="closing">Gătim pentru copiii tăi așa cum gătim pentru propriii noștri copii.</p>
       </div>
-      <Photo shot="K4" src={P('gatit')} brief="Supă cremă aurie care fierbe într-o oală mare, în bucătăria noastră." ratio="4 / 3" />
+      <Photo shot="K4" src={P('gatit')} brief="Supă cremă aurie care fierbe într-o oală mare, în bucătăria noastră." ratio="364 / 257" />
     </div>
   </section>
 
@@ -114,13 +108,11 @@ const allergySteps = [
 </Base>
 <style>
   .mhero { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--section-y); }
-  .pgroup + .pgroup { margin-top: var(--s-7); }
-  .pgroup h3 { margin-bottom: var(--s-4); }
-  .dishes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-5); }
+  .dishes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--s-5); }
   .dishes p { margin-top: var(--s-2); font-weight: 700; color: var(--ink-head); }
   .alg { align-items: start; }
   .algbox { background: var(--surface); border-radius: var(--r-board); padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); box-shadow: var(--shadow-1); }
   .algbox h3 { margin-bottom: var(--s-4); }
   #alergii { scroll-margin-top: 80px; }
-  @media (max-width: 760px) { .dishes { grid-template-columns: 1fr 1fr; gap: var(--s-4); } }
+  @media (max-width: 760px) { .dishes { grid-template-columns: repeat(3, 1fr); gap: var(--s-4) var(--s-3); } .dishes p { font-size: 0.8125rem; line-height: 1.3; } }
 </style>

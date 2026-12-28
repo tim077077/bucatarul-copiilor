@@ -15,18 +15,17 @@ export const site = {
   portions: 1000,       // cooked daily, approx.
 };
 
-import { example as ordersAreExamples } from './comenzi';
-
-// Structure from the client's brief (Dec 2026). `label` is the short header label, `name` the full one.
+// Main menu as in the client's mockups (Dec 2026). The event pages and the office lunch hang off /evenimente.
 export const nav = [
-  { href: '/despre', label: 'Despre noi', name: 'Despre noi' },
-  { href: '/catering-gradinite', label: 'Grădinițe și școli', name: 'Catering grădiniță, școală și after school' },
-  { href: '/meniu', label: 'Meniu copii', name: 'Meniul copiilor' },
-  { href: '/meniul-zilei', label: 'Meniul zilei', name: 'Meniul zilei' },
-  { href: '/evenimente-private', label: 'Evenimente private', name: 'Evenimente private sau corporate' },
-  { href: '/evenimente-sportive', label: 'Evenimente sportive', name: 'Evenimente sportive' },
-  // online orders join the menu once the real products and prices are in (src/data/comenzi.ts)
-  ...(ordersAreExamples ? [] : [{ href: '/comenzi', label: 'Comandă online', name: 'Comandă online' }]),
+  { href: '/catering-gradinite', label: 'Catering grădinițe' },
+  { href: '/evenimente', label: 'Evenimente' },
+  { href: '/meniu', label: 'Meniu' },
+  { href: '/despre', label: 'Despre' },
+];
+export const eventPages = [
+  { href: '/evenimente-sportive', label: 'Evenimente sportive' },
+  { href: '/evenimente-private', label: 'Evenimente private și corporate' },
+  { href: '/meniul-zilei', label: 'Prânz la birou' },
 ];
 
 // Offer request kinds: one form, four variants (see OfferForm.astro and /contact?tip=...)

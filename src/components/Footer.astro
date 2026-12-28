@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { nav, site } from '../data/site';
+import { nav, eventPages, site } from '../data/site';
 ---
 <footer class="ftr on-green">
   <svg class="ftr__edge" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48V22C160 4 300 0 460 14s300 30 480 18 340-30 500-14v28z" fill="currentColor"/></svg>
@@ -14,7 +14,7 @@ import { nav, site } from '../data/site';
       <h2 class="ftr__h">Pagini</h2>
       <ul>
         <li><a href="/">Acasă</a></li>
-        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        {[nav[0], nav[1], ...eventPages, nav[2], nav[3]].map((n) => <li><a href={n.href}>{n.label}</a></li>)}
         <li><a href="/contact">Cere o ofertă</a></li>
       </ul>
     </div>
@@ -61,8 +61,8 @@ import { nav, site } from '../data/site';
   .ftr__anpc img { width: 250px; height: 50px; object-fit: contain; }
   .ftr__base { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); flex-wrap: wrap; border-top: 1px solid rgb(255 249 238 / 0.15); margin-top: var(--s-8); padding-top: var(--s-5); }
   @media (max-width: 920px) { .ftr__grid { grid-template-columns: 1fr 1fr; } .ftr__brand { grid-column: 1 / -1; } }
-  /* room for the fixed MobileBar (shown at <=1200px); declared here so it beats the scoped .ftr padding */
-  @media (max-width: 1200px) { .ftr { padding-bottom: calc(var(--s-6) + 80px + env(safe-area-inset-bottom)); } }
+  /* room for the fixed MobileBar (shown at <=920px); declared here so it beats the scoped .ftr padding */
+  @media (max-width: 920px) { .ftr { padding-bottom: calc(var(--s-6) + 80px + env(safe-area-inset-bottom)); } }
   @media (max-width: 520px) {
     /* Phone: page links are already in the burger menu and the bottom bar, so the footer keeps contact only */
     .ftr { padding-top: var(--s-7); }

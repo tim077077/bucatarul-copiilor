@@ -1,0 +1,18 @@
+---
+// "Exemplu de prânz" from the client's mockup. The two photos are ~280px originals: keep them small.
+import Photo from './Photo.astro';
+---
+<div class="lunch">
+  <p class="lunch__h">Exemplu de prânz</p>
+  <div class="lunch__two">
+    <div><Photo shot="L1" src="/photos/reale/supa.webp" brief="Supă de legume în farfurie adâncă, văzută de sus." ratio="280 / 291" eager /><p>Supă</p></div>
+    <div><Photo shot="L2" src="/photos/reale/orez-cu-pui.webp" brief="Orez cu carne de pui și pătrunjel, văzut de sus." ratio="274 / 291" eager /><p>Fel principal</p></div>
+  </div>
+</div>
+<style>
+  .lunch { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-board); box-shadow: var(--shadow-2); padding: clamp(1rem, 0.8rem + 1vw, 1.5rem); width: 100%; max-width: 540px; justify-self: end; }
+  .lunch__h { font-family: var(--font-display); font-size: var(--step-1); color: var(--ink-head); margin-bottom: var(--s-4); }
+  .lunch__two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+  .lunch__two p { margin-top: var(--s-2); font-weight: 700; color: var(--ink-head); }
+  @media (max-width: 860px) { .lunch { justify-self: start; } }
+</style>

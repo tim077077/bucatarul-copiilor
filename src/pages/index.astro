@@ -1,65 +1,134 @@
 ---
-// Home per the client's brief (Dec 2026): a short opening, then four big photo cards,
-// one per service page. The kids' menu board moved to /catering-gradinite.
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
+import MenuBoard from '../components/MenuBoard.astro';
 import Photo from '../components/Photo.astro';
+import RouteSteps from '../components/RouteSteps.astro';
+import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { site, isDraft } from '../data/site';
-import * as orders from '../data/comenzi';
-const promo = (!orders.example || isDraft) && orders.campaignOn() ? orders.campaign : null;
+import { site } from '../data/site';
+import { faqSchema } from '../data/faq';
 
-const services = [
-  { href: '/catering-gradinite', title: 'Catering grădiniță, școală și after school', text: 'Mâncare gătită în aceeași dimineață, livrată caldă. Meniu pe 4 săptămâni.', shot: 'H1', brief: 'Farfurie cu orez, carne de pui și pătrunjel, gătită în bucătăria noastră.', src: '/photos/reale/orez-cu-pui.webp' },
-  { href: '/meniul-zilei', title: 'Meniul zilei', text: 'Atelier Board: prânz cald la birou, clasic sau vegetarian, de luni până vineri.', shot: 'H2', brief: 'Supă de roșii cu legume, servită în farfurie adâncă.', src: '/photos/reale/supa.webp' },
-  { href: '/evenimente-private', title: 'Evenimente private sau corporate', text: 'Brunch, platouri, live cooking, bufet sau meniu servit.', shot: 'H3', brief: 'Platou de eveniment cu struguri, covrigei, brânzeturi și fructe.', src: '/photos/reale/platou-fructe.webp' },
-  { href: '/evenimente-sportive', title: 'Evenimente sportive', text: 'Fructe, gustări și mese calde la concursuri, tabere și competiții.', shot: 'H4', brief: 'Bufet cu fructe, brânzeturi și pâine la Timișoara Triathlon.', src: '/photos/reale/triathlon-gustari.webp' },
+const promises = [
+  { title: 'Meniuri pe vârste', text: 'Porțiile și consistența preparatelor se schimbă de la creșă la afterschool, într-un meniu organizat pe 4 săptămâni.' },
+  { title: 'Meniuri speciale', text: 'Pentru copiii cu alergii sau restricții alimentare pregătim separat varianta lor. În fiecare zi există și o variantă vegetariană.' },
+  { title: 'Livrare caldă, la ora stabilită', text: 'Transportăm mâncarea în recipiente termice, la ora stabilită împreună.' },
+  { title: 'Prețuri transparente', text: 'Meniul complet zilnic costă 27,75 lei cu TVA inclus. Puteți alege și doar mesele de care aveți nevoie.' },
+];
+
+const steps = [
+  { icon: 'calendar-dots', title: 'Primiți meniul', text: 'Părinții și cadrele didactice cunosc din timp meniul zilnic, organizat pe 4 săptămâni.' },
+  { icon: 'cooking-pot', title: 'Gătim dimineața', text: 'De la ora 5:00 pregătim mâncarea în bucătăria din Ghiroda, din ingrediente atent selecționate.' },
+  { icon: 'truck', title: 'Livrăm cald', text: 'Mâncarea pleacă în recipiente termice și ajunge la voi la ora stabilită împreună.' },
+  { icon: 'chats-teardrop', title: 'Fiecare copil contează', text: 'Porții adaptate vârstei și meniuri speciale, pregătite separat, pentru copiii cu alergii.' },
+];
+
+const audiences = [
+  { title: 'Creșă', age: '1–3 ani', text: 'Texturi moi, gust delicat și porții mici. Primii pași către obiceiuri alimentare sănătoase.' },
+  { title: 'Grădiniță', age: '3–6 ani', text: 'Mic dejun, prânz complet cu două feluri și gustare. Energie pentru joacă și descoperire.' },
+  { title: 'Afterschool', age: '6–12 ani', text: 'Prânz hrănitor după orele de școală și gustare pentru după-amiază.' },
 ];
 ---
 <Base
-  title="Bucătarul copiilor | Catering pentru grădinițe, școli, companii și evenimente"
-  description={`Mâncare gătită în aceeași zi, de peste ${site.years} ani: catering pentru grădinițe, școli și after-school-uri, meniul zilei pentru companii și catering pentru evenimente private și sportive.`}
+  title="Catering pentru creșe și grădinițe | Bucătarul copiilor"
+  description="Mâncare caldă gătită zilnic pentru creșe, grădinițe și afterschool-uri. Meniu pe 4 săptămâni, meniuri speciale pentru alergii, prețuri transparente. Peste 14 ani de experiență."
+  schema={[faqSchema()]}
 >
-  {promo && (
-    <a href="/comenzi" class="xmas" data-promo-until={promo.deadline}>
-      <span class="xmas__tag">{promo.eyebrow}</span>
-      <span>{promo.banner}</span>
-      <span class="xmas__go">Vezi oferta →</span>
-    </a>
-  )}
+  <!-- 1. Hero: the weekly menu board is the product -->
   <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap hero__in">
-      <h1 id="hero-h">Mâncare gătită în aceeași zi, de {site.years} ani</h1>
-      <p class="lead">Gătim zilnic pentru copiii din peste {site.locations} de creșe, grădinițe și afterschool-uri. Prin Atelier Board gătim și prânzul pentru companii și mâncarea pentru evenimente.</p>
-      <div class="hero__actions">
-        <Button href="/contact" size="lg">Cere o ofertă</Button>
-        <a href="/meniu" class="link-draw">Vezi meniul copiilor</a>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <h1 id="hero-h">Prânz cald pentru creșe și grădinițe</h1>
+        <p class="lead">Gătim zilnic pentru copiii din peste {site.locations} de creșe, grădinițe și afterschool-uri, de peste {site.years} ani. Meniul este organizat pe 4 săptămâni, așa că știți dinainte ce mănâncă.</p>
+        <div class="hero__actions">
+          <Button href="/contact" size="lg">Cere o ofertă</Button>
+          <a href="/meniu" class="link-draw">Vezi tot meniul</a>
+        </div>
+      </div>
+      <MenuBoard id="hero-board" />
+    </div>
+  </section>
+
+  <!-- 2. Why directors pick us -->
+  <section class="section section--alt" aria-labelledby="why-h">
+    <div class="wrap why">
+      <div class="why__copy">
+        <div class="section-head">
+          <h2 id="why-h">De ce ne aleg directorii de grădinițe</h2>
+          <p>O singură grijă mai puțin: mâncarea vine caldă, la timp, și știți dinainte ce mănâncă fiecare copil.</p>
+        </div>
+        <ul class="why__list">
+          {promises.map((p) => (
+            <li><h3>{p.title}</h3><p>{p.text}</p></li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="section services-sec" aria-labelledby="srv-h">
+  <!-- 3. How it works: the delivery route -->
+  <section class="section" aria-labelledby="how-h">
     <div class="wrap">
-      <h2 id="srv-h" class="visually-hidden">Ce facem</h2>
-      <ul class="services" data-reveal="stagger">
-        {services.map((s, i) => (
+      <div class="section-head">
+        <h2 id="how-h">Cum lucrăm</h2>
+        <p>Din bucătăria din Ghiroda până pe masa copiilor, în aceeași dimineață.</p>
+      </div>
+      <RouteSteps steps={steps} />
+    </div>
+  </section>
+
+  <!-- 4. Who it's for -->
+  <section class="section section--alt" aria-labelledby="who-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="who-h">Meniuri adaptate fiecărei vârste</h2>
+        <p>Copiii cresc, iar nevoile lor alimentare se schimbă odată cu ei.</p>
+      </div>
+      <ul class="who" data-reveal="stagger">
+        {audiences.map((a) => (
           <li>
-            <a href={s.href} class="srv">
-              <Photo shot={s.shot} src={s.src} brief={s.brief} ratio="4 / 3" eager={i < 2} />
-              <div class="srv__text">
-                <h3>{s.title} <span class="srv__arrow" aria-hidden="true">→</span></h3>
-                <p>{s.text}</p>
+            <a href="/catering-gradinite#varste" class="who__card">
+              <div class="who__text">
+                <h3>{a.title} <span class="who__age">{a.age}</span></h3>
+                <p>{a.text}</p>
               </div>
             </a>
           </li>
         ))}
       </ul>
+      <a href="/evenimente" class="events on-green">
+        <div class="events__text">
+          <h3>Evenimente și concursuri</h3>
+          <p>Competiții sportive, tabere, petreceri pentru copii, evenimente private și corporate.</p>
+          <span class="link-draw">Vezi cateringul pentru evenimente</span>
+        </div>
+        <Photo reveal="settle" shot="E1" src="/photos/reale/triathlon-gustari.webp" brief="Bufet cu fructe, brânzeturi, mezeluri și pâine la Timișoara Triathlon." ratio="3 / 2" />
+      </a>
     </div>
   </section>
 
+  <!-- 5. Allergies -->
+  <section class="section" aria-labelledby="alg-h">
+    <div class="wrap alg">
+      <div class="alg__copy">
+        <h2 id="alg-h">Alergii și regimuri speciale</h2>
+        <p class="lead">Fiecare copil este unic, iar nevoile sale alimentare merită înțelese și respectate.</p>
+        <a href="/meniu#alergii" class="link-draw">Vezi cum pregătim meniurile speciale</a>
+      </div>
+      <div class="alg__list">
+        <ul class="ticks">
+          <li>Vase de gătit separate, dedicate fiecărui tip de alergie</li>
+          <li>Meniuri speciale pregătite separat, pentru a reduce riscul de contaminare încrucișată</li>
+          <li>Respectăm recomandările medicale ale fiecărui copil</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. The chef -->
   <section class="section section--alt" aria-labelledby="chef-h">
     <div class="wrap chef">
-      <Photo reveal="wipe" shot="C1" src="/photos/reale/echipa-eveniment.webp" brief="Chef Marius și doi colegi, în șorțuri, la un eveniment." ratio="16 / 9" />
+      <Photo reveal="wipe" shot="C1" src="/photos/reale/echipa-eveniment.webp" brief="Chef Marius și doi colegi, în șorțuri, la un eveniment." ratio="618 / 343" />
       <div class="chef__copy">
         <h2 id="chef-h">Salut, sunt Marius</h2>
         <blockquote>
@@ -71,45 +140,90 @@ const services = [
     </div>
   </section>
 
-  <CtaBand kind="pick" title="Cereți o ofertă" text="Alegeți ce vă interesează și lăsați-ne un telefon. Vă răspundem cu o propunere și prețul, fără niciun angajament." />
+  <!-- 7. Testimonials: rendered only when real, approved quotes exist (see data). -->
+
+  <!-- 8. FAQ -->
+  <section class="section" aria-labelledby="faq-h">
+    <div class="wrap faqwrap">
+      <div class="section-head">
+        <h2 id="faq-h">Întrebări frecvente</h2>
+        <p>Nu găsiți răspunsul? Sunați-ne la <a href={site.phoneHref} class="tabular">{site.phone}</a>.</p>
+      </div>
+      <Faq collapseAfter={4} />
+    </div>
+  </section>
+
+  <!-- 9. Closing CTA + short form -->
+  <CtaBand />
 </Base>
-<script>
-  // the promo banner disappears by itself after the campaign deadline (the page is static)
-  document.querySelectorAll<HTMLElement>('[data-promo-until]').forEach((el) => { if (Date.now() > new Date(el.dataset.promoUntil!).getTime()) el.remove(); });
-</script>
 
 <style>
-  .xmas { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px var(--s-4); padding: 12px var(--s-5); background: var(--patrunjel); color: var(--on-green); text-decoration: none; text-align: center; }
-  .xmas:hover { color: var(--on-green); background: var(--patrunjel-700, var(--patrunjel)); }
-  .xmas__tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: var(--rosie); color: #fff; padding: 4px 10px; border-radius: var(--r-pill); }
-  .xmas__go { font-weight: 700; color: var(--galbenus); }
-  .hero { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--s-6); }
-  .hero__in { display: grid; gap: var(--s-5); justify-items: start; }
-  .hero h1 { font-size: var(--step-5); max-width: 17ch; }
-  .hero .lead { max-width: 52ch; }
-  .hero__actions { display: flex; align-items: center; gap: var(--s-6); flex-wrap: wrap; margin-top: var(--s-2); }
+  .hero { padding-block: clamp(2rem, 1rem + 3vw, 3.5rem) clamp(3.5rem, 2rem + 4vw, 6rem); }
+  .hero__grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: center; min-height: min(calc(100svh - 84px - 9.5rem), 640px); }
+  .hero__copy { display: grid; gap: var(--s-5); }
+  .hero h1 { font-size: var(--step-5); max-width: 14ch; }
+  .hero__actions { display: flex; align-items: center; gap: var(--s-6); flex-wrap: wrap; margin-top: var(--s-3); }
 
-  .services-sec { padding-top: var(--s-6); }
-  .services { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); }
-  .srv { display: grid; gap: var(--s-4); text-decoration: none; color: inherit; transition: transform var(--t-base) var(--ease-out); }
-  .srv:hover { transform: translateY(-2px); color: inherit; }
-  .srv h3 { font-size: var(--step-2); }
-  .srv:hover h3 { color: var(--rosie); }
-  .srv__arrow { display: inline-block; transition: transform var(--t-base) var(--ease-out); }
-  .srv:hover .srv__arrow { transform: translateX(4px); }
-  .srv__text p { color: var(--ink-muted); margin-top: var(--s-1); }
+  .why { display: block; }
+  .why__list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-6) var(--s-7); }
+  .why__list li { border-top: 2px solid var(--patrunjel); padding-top: var(--s-4); }
+  .why__list h3 { font-size: var(--step-1); margin-bottom: var(--s-2); }
+  .why__list p { color: var(--ink-muted); }
 
-  .chef { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s-8); align-items: center; }
+  .who { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-5); }
+  .who__card { display: block; height: 100%; background: var(--surface); border-radius: var(--r-card); padding: var(--s-6); box-shadow: var(--shadow-1); text-decoration: none; color: inherit; transition: transform var(--t-base) var(--ease-out); }
+  .who__card:hover { transform: translateY(-2px); color: inherit; }
+  .who__card h3 { display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; }
+  .who__card:hover h3 { color: var(--rosie); }
+  .who__age { font-family: var(--font-body); font-size: var(--step--1); font-weight: 700; color: var(--patrunjel); background: var(--galbenus-100); padding: 3px 10px; border-radius: var(--r-pill); }
+  .who__text p { color: var(--ink-muted); margin-top: var(--s-1); }
+
+  .events {
+    margin-top: var(--s-7); display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--s-7); align-items: center;
+    background: var(--patrunjel); color: var(--on-green-muted); border-radius: var(--r-board); padding: clamp(1.25rem, 0.5rem + 2.5vw, 2.5rem);
+    text-decoration: none; transition: transform var(--t-base) var(--ease-out);
+  }
+  .events:hover { transform: translateY(-2px); color: var(--on-green-muted); }
+  .events__text { display: grid; gap: var(--s-4); justify-items: start; }
+  .events h3 { color: var(--on-green); font-size: var(--step-3); }
+
+  .alg { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); align-items: start; }
+  .alg__copy { display: grid; gap: var(--s-5); }
+  .alg__list { background: var(--menta); border-radius: var(--r-board); padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); }
+  .alg__h { font-family: var(--font-body); font-size: var(--step-0); font-weight: 700; margin-bottom: var(--s-4); letter-spacing: 0; }
+
+  .chef { display: grid; grid-template-columns: minmax(0, 460px) 1fr; gap: var(--s-8); align-items: center; }
   .chef__copy { display: grid; gap: var(--s-5); justify-items: start; }
   .chef blockquote p { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.35; color: var(--ink-head); max-width: 30ch; }
 
-  @media (max-width: 980px) { .chef { grid-template-columns: 1fr; gap: var(--s-6); } }
+  .faqwrap { display: grid; grid-template-columns: 4fr 7fr; gap: var(--s-8); align-items: start; }
+  .faqwrap .section-head { position: sticky; top: 110px; margin-bottom: 0; }
+
+  @media (max-width: 980px) {
+    .hero__grid { grid-template-columns: 1fr; min-height: 0; }
+    .hero h1 { max-width: 16ch; }
+    .why, .chef, .alg, .faqwrap { grid-template-columns: 1fr; gap: var(--s-6); }
+    .faqwrap .section-head { position: static; }
+    .why__list { grid-template-columns: 1fr 1fr; }
+    .events { grid-template-columns: 1fr; }
+  }
+  /* Phone: same content, less height. Photos that sit beside text on desktop would
+     otherwise stack full-width and eat whole screens. */
   @media (max-width: 760px) {
-    .services { grid-template-columns: 1fr; gap: var(--s-5); }
-    .srv h3 { font-size: var(--step-1); }
-    .chef { gap: var(--s-4); }
-    .chef :global(.photo) { width: 100%; }
-    .chef :global(.photo__tag) { display: none; }
+    .why__list { grid-template-columns: 1fr; gap: var(--s-5); }
+    .why__list li { padding-top: var(--s-3); }
+
+    .who { grid-template-columns: 1fr; gap: var(--s-4); }
+    .who__card { padding: var(--s-5); }
+    .who__text p { margin-top: 2px; font-size: 0.975rem; line-height: 1.45; }
+    .who__card h3 { font-size: var(--step-1); gap: var(--s-2); }
+
+    .events { margin-top: var(--s-6); gap: var(--s-5); }
+    .events h3 { font-size: var(--step-2); }
+
+    .chef { grid-template-columns: 1fr; gap: var(--s-4); }
     .chef blockquote p { font-size: var(--step-1); }
+
+    .alg { gap: var(--s-5); }
   }
 </style>
